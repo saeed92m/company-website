@@ -193,3 +193,32 @@ The prior charter defined six domain reviewers. Current internal direction inclu
 ## 8. Final recommendation
 
 Proceed with the blueprint in PR #159 as the product baseline, but do not merge it until the owner reviews the public-disclosure and policy decisions. Treat PR #137 as a reusable security candidate, not as production-ready code. The next engineering task should be current-state Supabase and migration/RLS inventory, followed by reconciliation of ADR-0009 and PR #137. No live database change is needed for that work.
+
+
+## 9. Live Supabase read-only inventory — 2026-12-09
+
+The connected website Supabase project was inspected using read-only project, schema, migration, function, advisor, and SQL metadata queries. No data rows were read from customer or personal-record tables. No configuration or database changes were made.
+
+| Item | Observed result | Interpretation |
+|---|---|---|
+| Project | `company-website`; `ACTIVE_HEALTHY`; region `ap-south-1`; PostgreSQL 17.12 | Project is reachable for database inspection |
+| Public application tables | 0 | No CMS, CRM or ERP data schema exists yet |
+| Auth users | 0 rows in the Auth user table inventory | No administrator account is provisioned in this project |
+| Recorded database migrations | 1: `20261014120423` / `revoke_public_execution_on_rls_auto_enable` | This is not a sufficient application schema baseline by itself |
+| Edge Functions | 0 | The admin gateway from PR #137 has not been deployed |
+| Custom RLS policies | No rows returned by the read-only `pg_policies` inventory query | No application RLS policy set exists; there are also no public app tables to protect yet |
+| Supabase project issues/advisors | Security, performance and health checks completed; no findings returned | Useful current evidence, but not proof that the planned admin system is secure |
+| Storage buckets | `site_assets` exists and is public; 2 MiB limit; SVG, PNG and WebP allowed | Suitable only for intended public website assets; do not place CRM, HR, contract or other private files here |
+
+### Interpretation and next controls
+
+1. The website Supabase project is provisioned, but the admin application data layer is not implemented.
+2. There is no deployed Edge Function. PR #137 is source-only.
+3. No administrator account exists in the inspected Auth user table. Account creation and role grants remain deferred.
+4. The single remote migration must be reconciled with repository migration files and the migration history before any new DDL. Do not treat the absence of app tables as permission to create tables immediately.
+5. The public `site_assets` bucket must remain separate from any future private document bucket. Private files need private buckets, storage RLS policies, short-lived signed URLs, and access audit.
+6. No custom RLS policies were returned. Before the first application table is created, define policies and grants for every table and test them with anonymous, ordinary-user, and privileged identities.
+7. Supabase Auth provider, email delivery, password rules, TOTP enforcement, session lifetime, rate limits and recovery settings were not exposed by this read-only inventory. These remain unverified.
+8. The advisor result is a project-health signal only. It does not replace code review, API authorization tests, RLS tests, penetration testing or owner acceptance.
+
+**Inventory result:** the backend is a clean starting point for the application schema, not an already configured CMS/CRM/ERP. No production mutation was performed.
