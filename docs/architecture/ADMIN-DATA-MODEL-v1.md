@@ -14,7 +14,7 @@
 4. Use Supabase Auth identities. Never create a second password store or a parallel user table.
 5. Keep role claims in trusted `app_metadata`, not editable `user_metadata`. Role changes must use a controlled server-side operator process and create an audit event.
 6. Deny by default. All application tables in exposed schemas must have RLS enabled and explicit policies.
-7. Require both a trusted admin/owner role and AAL2 for administrative access. The RLS policy must be restrictive for the AAL2 requirement so another permissive policy cannot bypass it.
+7. Require both a trusted admin/owner role and the owner authorization claim for administrative access. The RLS policy must be restrictive for the the owner authorization claim requirement so another permissive policy cannot bypass it.
 8. Keep drafts and private media out of anonymous/public access. The current public `site_assets` bucket is not suitable for contracts, HR, CRM attachments, or draft content.
 9. Preserve revisions. A rollback creates a new revision; it does not rewrite or delete historical content.
 10. The owner explicitly authorized the zero-cost additive migration on the existing project. The migration passed a transaction-wrapped syntax check and was applied. Further schema changes still require tests and review.
@@ -113,7 +113,7 @@ For every administrative table:
 
 - RLS enabled.
 - No anonymous grants or policies.
-- Authenticated access requires trusted `app_metadata.roles` to contain `admin` or `owner`.
+- Authenticated access requires trusted `app_metadata.roles` to contain `owner` and the private owner-allowlist function to return true.
 - A separate **RESTRICTIVE** policy requires `auth.jwt()->>'aal' = 'aal2'`.
 - Resource and workflow predicates apply in addition to the role gate.
 - UPDATE policies must define both `USING` and `WITH CHECK`.
@@ -159,8 +159,8 @@ Each module requires its own data dictionary, lifecycle model, RLS matrix, priva
 | anon | deny | deny | deny | deny |
 | authenticated user, no admin role | deny | deny | deny | deny |
 | admin, AAL1 | deny | deny | deny | deny |
-| admin, AAL2 | allow by explicit permission | allow by explicit permission | separate publisher permission + workflow approval | explicit auditor/admin permission |
-| owner, AAL2 | allow | allow | allow subject to separation-of-duty rules | allow |
+| admin, the owner authorization claim | allow by explicit permission | allow by explicit permission | separate publisher permission + workflow approval | explicit auditor/admin permission |
+| owner, the owner authorization claim | allow | allow | allow subject to separation-of-duty rules | allow |
 | revoked/expired session | deny | deny | deny | deny |
 | admin with stale role claim after removal | deny at server boundary; DB token freshness risk must be measured | deny | deny | deny |
 
@@ -181,7 +181,7 @@ Tests must also cover:
 2. Reproduce the schema in an isolated Supabase branch or disposable test project.
 3. Generate migration files with the Supabase CLI; do not hand-invent migration versions.
 4. Apply migrations only to the isolated environment first.
-5. Run SQL policy tests with anon, ordinary user, admin-AAL1, admin-AAL2, owner-AAL2, and revoked identities.
+5. Run SQL policy tests with anon, ordinary user, admin-AAL1, admin-the owner authorization claim, owner-the owner authorization claim, and revoked identities.
 6. Run Supabase security/performance advisors.
 7. Verify Storage policies, API grants, and no anonymous access.
 8. Verify backup and restore, rollback, and incident response.
