@@ -151,7 +151,7 @@ The prior charter defined six domain reviewers. Current internal direction inclu
 
 1. **Accept:** Standalone website admin with future Company-Platform integration.
 2. **Accept:** Email/password initial login; no public signup.
-3. **Accept:** TOTP MFA for every privileged account.
+3. **Defer:** TOTP MFA as an optional future enhancement. The owner selected email/password as the initial login requirement.
 4. **Accept:** Protected server-side APIs and database RLS; frontend checks are not security controls.
 5. **Accept:** Modular CMS, CRM, ERP and shared platform services.
 6. **Accept:** Eight-locale support and explicit RTL/LTR behavior.
@@ -159,7 +159,7 @@ The prior charter defined six domain reviewers. Current internal direction inclu
 8. **Accept:** Management budgeting and expense control only in the initial finance scope.
 9. **Reject:** Frontend-only authentication, client-side role checks, service-role key in browser, and unrestricted database access.
 10. **Defer:** Username login, public customer/supplier portal, statutory accounting, payroll, payment processing, two-way Company-Platform synchronization, and automated publishing.
-11. **Block:** Production activation until identity, MFA, audit, RLS, privacy, rate limits, recovery, backup/restore and end-to-end negative tests pass.
+11. **Block:** Production activation until email/password identity, audit, RLS, privacy, rate limits, recovery, backup/restore and end-to-end negative tests pass. TOTP is not an initial-release blocker.
 
 ## 6. Open risks and evidence required
 
@@ -181,7 +181,7 @@ The prior charter defined six domain reviewers. Current internal direction inclu
 1. Reconcile PR #137 and ADR-0009 with Issue #158.
 2. Complete Supabase read-only inventory and migration/RLS review.
 3. Approve the role/permission matrix and data retention rules.
-4. Implement and test identity, MFA, recovery, session revocation and audit persistence.
+4. Implement and test email/password identity, recovery, session revocation and audit persistence. TOTP remains deferred.
 5. Deliver the CMS vertical slice.
 6. Deliver CRM.
 7. Deliver project/work management.
