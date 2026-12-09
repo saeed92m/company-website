@@ -1,6 +1,6 @@
 -- Free-tier website administration foundation.
 -- One approved administrator identity; no public account registration.
--- All tables are private to the single owner email through RLS.
+-- Tables are private through RLS. The owner identity is stored in a private schema.
 create extension if not exists pgcrypto;
 
 create or replace function public.enforce_website_admin_identity()
