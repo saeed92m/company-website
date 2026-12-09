@@ -90,7 +90,7 @@ Initial finance scope excludes statutory accounting, tax, payroll, general ledge
 
 Deliver in phases:
 1. Reconcile current repository, ADR-0009, PR #137 and Supabase state.
-2. Implement and test identity, MFA, recovery, authorization and audit.
+2. Implement and test email/password identity, recovery, authorization and audit. TOTP is deferred.
 3. Deliver a CMS vertical slice.
 4. Deliver CRM.
 5. Deliver project and work management.
