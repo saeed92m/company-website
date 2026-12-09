@@ -63,7 +63,7 @@ Out of scope until a separate approved specification:
 
 - Use email + password for initial administrator sign-in.
 - No public signup. Provision accounts through a verified, auditable operator process.
-- Require verified email and TOTP MFA for every privileged account.
+- Require verified email for the initial owner account. TOTP is deferred and must not block email/password access.
 - Do not ask for passwords, TOTP codes, recovery codes, or private credentials in chat.
 - Use trusted server-managed role claims or access-control records. Never trust browser-editable profile metadata.
 - Every API operation checks the current session, role, resource scope, and workflow state on the server.
@@ -270,7 +270,7 @@ Target request path:
 
 - Keep the public Astro site static.
 - The admin UI can be a protected, separately bundled route/application served as static assets. It must contain no privileged data at build time.
-- Use Supabase Auth for email/password and TOTP MFA if the existing project passes configuration and security review.
+- Use Supabase Auth email/password. Keep the public publishable key in the browser and enforce owner-only access through database RLS.
 - Every Edge Function must verify JWT, trusted role, MFA assurance, permission, resource scope, and workflow state.
 - Keep platform JWT verification enabled where supported and also validate the user and authorization claims in the function.
 - Use publishable client keys only in browser code.
@@ -449,3 +449,12 @@ Until these blockers are resolved, keep login UI and administrative data access 
 - The current main ADR-0009 still describes the earlier proposed portal scope. Reconcile it with Issue #158 and PR #137 before accepting either as final.
 - The public site remains Astro static output on GitHub Pages.
 - No claim is made here that a live admin panel, CRM, ERP, production database schema, administrator account, or protected API is operational.
+
+
+## Implementation update — 2026-12-09
+
+The first usable administration slice is in src/pages/admin/index.astro. It supports email/password sign-in, a one-time owner-account setup path, and create/list/delete screens for CMS pages, CRM leads/contacts/activities, ERP projects/tasks and management expenses.
+
+The existing website Supabase project now contains seven application tables. RLS is enabled and forced on all seven. A database trigger accepts only saeed.m92x@gmail.com for Auth user creation and assigns the trusted owner app-metadata role. The account itself has not yet been created. Auth email-confirmation settings remain unverified.
+
+This is the working first slice, not completion of the full CRM/ERP scope. No paid resources were created.
