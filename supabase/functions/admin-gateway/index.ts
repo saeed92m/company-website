@@ -1,7 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import {
   hasAdminRole,
-  hasVerifiedTotpAal2,
   isAllowedMethod,
   isAllowedOrigin,
   resolvePublishableKey,
@@ -87,12 +86,6 @@ Deno.serve(async (request: Request) => {
       return json({ error: "Forbidden." }, 403, headers);
     }
 
-    const { data: assurance, error: assuranceError } =
-      await supabase.auth.mfa.getAuthenticatorAssuranceLevel(accessToken);
-
-    if (!hasVerifiedTotpAal2(assurance, assuranceError)) {
-      return json({ error: "Additional authentication required." }, 403, headers);
-    }
 
     return json({ ok: true, scope: "admin-gateway" }, 200, headers);
   } catch {
