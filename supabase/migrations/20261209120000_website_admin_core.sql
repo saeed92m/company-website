@@ -8,20 +8,12 @@ returns trigger
 language plpgsql
 security definer
 set search_path = pg_catalog
-as $$
+as $
 begin
-  if lower(coalesce(new.email, '')) <> 'saeed.m92x@gmail.com' then
-    raise exception 'Website administration registration is restricted.'
-      using errcode = '42501';
-  end if;
-
-  new.raw_app_meta_data :=
-    coalesce(new.raw_app_meta_data, '{}'::jsonb)
-    || jsonb_build_object('roles', jsonb_build_array('owner'));
-
-  return new;
+  raise exception 'Website administration registration is disabled until the private allowlist migration is applied.'
+    using errcode = '42501';
 end;
-$$;
+$;
 
 revoke all on function public.enforce_website_admin_identity() from public, anon, authenticated;
 
@@ -170,7 +162,7 @@ begin
       table_name
     );
     execute format(
-      'create policy owner_full_access on public.%I for all to authenticated using (lower(coalesce(auth.jwt() ->> ''email'', '''')) = ''saeed.m92x@gmail.com'' and (auth.jwt() -> ''app_metadata'' -> ''roles'') ? ''owner'') with check (lower(coalesce(auth.jwt() ->> ''email'', '''')) = ''saeed.m92x@gmail.com'' and (auth.jwt() -> ''app_metadata'' -> ''roles'') ? ''owner'')',
+      'create policy owner_full_access on public.%I for all to authenticated using (false) with check (false)',
       table_name
     );
   end loop;
