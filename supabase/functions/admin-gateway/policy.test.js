@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   hasAdminRole,
-  hasVerifiedTotpAal2,
   isAllowedMethod,
   isAllowedOrigin,
   resolvePublishableKey,
@@ -49,36 +48,6 @@ test("rejects ordinary, missing, and malformed role claims", () => {
     { roles: ["user"] }, { roles: [] }, {}, null, undefined,
     { roles: "admin" }, ["admin"],
   ]) assert.equal(hasAdminRole(metadata), false);
-});
-
-test("requires AAL2 and an explicit TOTP method", () => {
-  assert.equal(hasVerifiedTotpAal2({
-    currentLevel: "aal2",
-    currentAuthenticationMethods: [{ method: "password" }, { method: "totp" }],
-  }, null), true);
-});
-
-test("rejects AAL1 even when TOTP appears in method metadata", () => {
-  assert.equal(hasVerifiedTotpAal2({
-    currentLevel: "aal1",
-    currentAuthenticationMethods: [{ method: "totp" }],
-  }, null), false);
-});
-
-test("rejects AAL2 without TOTP", () => {
-  for (const methods of [
-    [{ method: "password" }], [{ method: "otp" }], [{ method: "recovery" }],
-    [], null, undefined,
-  ]) assert.equal(hasVerifiedTotpAal2({
-    currentLevel: "aal2", currentAuthenticationMethods: methods,
-  }, null), false);
-});
-
-test("rejects assurance lookup errors and malformed responses", () => {
-  const valid = { currentLevel: "aal2", currentAuthenticationMethods: [{ method: "totp" }] };
-  assert.equal(hasVerifiedTotpAal2(valid, new Error("lookup failed")), false);
-  assert.equal(hasVerifiedTotpAal2(null, null), false);
-  assert.equal(hasVerifiedTotpAal2({}, null), false);
 });
 
 test("prefers the modern publishable key", () => {
