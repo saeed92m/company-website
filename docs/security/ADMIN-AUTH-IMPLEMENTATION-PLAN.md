@@ -60,7 +60,7 @@ Open the website admin route and use "ساخت حساب اولیه مدیر" wit
 
 ## Security notes
 
-- The exact owner email is not a secret. The password and session token are sensitive and must never enter source control.
+- The owner email is stored only in the private database allowlist. Do not hardcode it in public client code. The password and session token are sensitive and must never enter source control.
 - The database trigger blocks other email identities from being inserted through normal Auth signup.
 - If the owner account is deleted or its email changes, the account bootstrap and authorization policy must be deliberately updated.
 - Finance tables are for internal budget and expense control only, not statutory accounting, tax or payroll.
