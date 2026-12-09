@@ -455,6 +455,6 @@ Until these blockers are resolved, keep login UI and administrative data access 
 
 The first usable administration slice is in src/pages/admin/index.astro. It supports email/password sign-in, a one-time owner-account setup path, and create/list/delete screens for CMS pages, CRM leads/contacts/activities, ERP projects/tasks and management expenses.
 
-The existing website Supabase project now contains seven application tables. RLS is enabled and forced on all seven. A database trigger accepts only saeed.m92x@gmail.com for Auth user creation and assigns the trusted owner app-metadata role. The account itself has not yet been created. Auth email-confirmation settings remain unverified.
+The existing website Supabase project now contains seven application tables. RLS is enabled and forced on all seven. A database trigger checks the private owner allowlist for Auth user creation and assigns the trusted owner app-metadata role. The email value is stored only in the private database schema, not in source files or the public UI. The account itself has not yet been created. Auth email-confirmation settings remain unverified.
 
 This is the working first slice, not completion of the full CRM/ERP scope. No paid resources were created.
