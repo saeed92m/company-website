@@ -46,7 +46,7 @@ PR #137 contains a source-only admin gateway candidate. Its branch is divergent 
 - Use email + password.
 - Disable public registration.
 - Provision administrator accounts through a secure, verified, auditable owner-controlled process.
-- Require verified email and TOTP MFA for every privileged account.
+- Require verified email for the initial owner account. TOTP is deferred and must not block email/password access.
 - Do not authorize from browser-editable user metadata.
 - Use server-managed role assignments.
 - Apply rate limits, generic authentication errors, session expiry, revocation and documented recovery.
@@ -99,7 +99,7 @@ Deliver in phases:
 8. Define and test Company-Platform integration.
 9. Complete production acceptance.
 
-No production schema mutation, Auth configuration change, account provisioning, role grant, Edge Function deployment or public activation is approved by this ADR. Each requires a reviewed change, evidence and explicit release approval.
+The owner explicitly authorized a zero-cost additive database migration and an initial admin UI. The migration is applied to the existing website Supabase project; no paid resource or new project was created. Each requires a reviewed change, evidence and explicit release approval.
 
 ## Consequences
 
@@ -117,3 +117,8 @@ Revisit this ADR if:
 - The public site moves to a server-rendered host.
 - A new privacy, legal, security, cost or operational requirement changes the backend boundary.
 - The owner changes the approved module or financial scope.
+
+
+## Implementation addendum — 2026-12-09
+
+The initial admin route is /admin/. It uses Supabase email/password Auth and the public publishable key. The first-account setup is restricted by a database trigger to saeed.m92x@gmail.com; the trigger assigns the trusted owner role. All seven initial CMS/CRM/ERP tables have RLS enabled and forced. The first account has not yet been created. The initial release does not require TOTP.
