@@ -22,7 +22,7 @@
 2. Supabase Auth manages password authentication, sessions, email verification, and TOTP MFA.
 3. Browser code may contain only the Supabase project URL and publishable key. No secret or service-role key may enter the browser bundle.
 4. Protected operations use Supabase Edge Functions with platform JWT verification enabled.
-5. Every administrative request validates the user with Supabase Auth, reads roles from trusted `app_metadata`, and requires AAL2 plus an explicit TOTP authentication method.
+5. Every administrative request validates the user with Supabase Auth, reads roles from trusted `app_metadata`, and requires AAL2 plus an explicit TOTP authentication method. The current JavaScript SDK reference confirms that `getAuthenticatorAssuranceLevel(jwt)` accepts a JWT parameter for Edge Functions without a stored session.
 6. Every application table requires reviewed grants, RLS policies, and positive and negative authorization tests.
 7. Administrative mutations require append-only audit events with actor, action, target, timestamp, and request correlation ID. Never log passwords, access tokens, MFA secrets, or recovery codes.
 
@@ -43,7 +43,7 @@
 - Supabase Auth settings review: email verification, password policy, session lifetime, abuse protection, and recovery.
 - Secure administrator invitations and role assignment.
 - Frontend sign-in, TOTP enrollment/challenge, logout, password reset, and session-expiry UX.
-- Recovery-code workflow and operator procedure.
+- Account recovery procedure. Supabase Auth MFA currently supports multiple enrolled factors; do not promise built-in recovery codes. Define and test an owner-controlled recovery procedure before activation.
 - Database schema, RLS policies, and audit-log persistence.
 - Rate limiting and alerting for sensitive operations.
 - Integration tests against real anonymous, user, admin-AAL1, admin-AAL2, and revoked-session identities.
