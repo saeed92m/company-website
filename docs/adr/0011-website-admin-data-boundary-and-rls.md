@@ -1,6 +1,6 @@
 # ADR-0011: Website Administration Data Boundary and RLS Strategy
 
-- **Status:** Proposed — requires isolated database validation before acceptance.
+- **Status:** Implemented for the initial owner-only CMS/CRM/ERP schema; broader model remains proposed.
 - **Date:** 2026-12-09
 - **Decision owners:** CEO / Product Owner and designated technical owner.
 - **Related:** ADR-0010, Administration Platform Blueprint v1, Admin Data Model v1, Issue #158, PR #160.
@@ -49,3 +49,8 @@ The administration platform requires private CMS drafts, immutable revisions, ap
 - Run Supabase security/performance advisors.
 - Verify backup, restore, rollback, and incident response.
 - Obtain owner approval before production DDL or Auth configuration changes.
+
+
+## Implementation record — 2026-12-09
+
+Migration 20261209120000_website_admin_core.sql is recorded in the existing Supabase project as 20261209083652 website_admin_core. It created seven tables: admin_cms_pages, crm_leads, crm_contacts, crm_activities, erp_projects, erp_tasks, and erp_expenses. Supabase inventory confirms RLS is enabled on all seven. No rows were seeded. The owner Auth trigger restricts new identities to the approved email and assigns the owner app-metadata role. The actual owner Auth user is not yet provisioned.
