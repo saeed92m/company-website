@@ -17,8 +17,8 @@ The administration platform requires private CMS drafts, immutable revisions, ap
 2. Use the existing website Supabase project for the future website admin backend. Do not mix Company-Platform data or identity stores.
 3. Treat the CMS as the first data vertical slice. CRM and ERP each require separate data dictionaries, lifecycle models, privacy reviews, and RLS test matrices.
 4. Require RLS on every table in an exposed schema. Default to no anonymous access.
-5. Require a trusted server-managed `app_metadata.roles` claim containing `admin` or `owner` and an AAL2 session for all administrative access.
-6. Apply the AAL2 requirement through a restrictive RLS policy, in addition to table-specific role and resource policies.
+5. Require a trusted server-managed `app_metadata.roles` owner claim and a matching private owner-allowlist record for initial password-based administration.
+6. Apply the the owner authorization claim requirement through a restrictive RLS policy, in addition to table-specific role and resource policies.
 7. Do not authorize from `user_metadata`, browser state, hidden UI controls, or caller-supplied actor IDs.
 8. Keep drafts and private files private. The current public `site_assets` bucket is limited to public website assets and is not an administrative document store.
 9. Keep revision history and audit events append-only. Rollback creates a new revision.
@@ -44,7 +44,7 @@ The administration platform requires private CMS drafts, immutable revisions, ap
 ## Validation required
 
 - Reconcile local and remote migration histories.
-- Validate RLS for anonymous, ordinary authenticated, admin-AAL1, admin-AAL2, owner-AAL2, revoked, expired, and stale-role sessions.
+- Validate RLS for anonymous, ordinary authenticated, admin-AAL1, admin-the owner authorization claim, owner-the owner authorization claim, revoked, expired, and stale-role sessions.
 - Test IDOR, cross-scope access, self-approval, audit immutability, and private storage access.
 - Run Supabase security/performance advisors.
 - Verify backup, restore, rollback, and incident response.
