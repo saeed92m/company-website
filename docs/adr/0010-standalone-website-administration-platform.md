@@ -46,7 +46,7 @@ PR #137 contains a source-only admin gateway candidate. Its branch is divergent 
 - Use email + password.
 - Disable public registration.
 - Provision administrator accounts through a secure, verified, auditable owner-controlled process.
-- Require verified email for the initial owner account. TOTP is deferred and must not block email/password access.
+- Require verified email for the initial owner account. TOTP is not required for initial email/password access.
 - Do not authorize from browser-editable user metadata.
 - Use server-managed role assignments.
 - Apply rate limits, generic authentication errors, session expiry, revocation and documented recovery.
