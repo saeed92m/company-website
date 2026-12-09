@@ -6,7 +6,7 @@
 
 ## Owner login
 
-- Sign-in email: saeed.m92x@gmail.com.
+- Sign-in email: the approved owner email.
 - Sign-in method: email + password, as explicitly requested by the owner.
 - The owner enters the password in the admin login page. The site does not store or log the password.
 - A database trigger rejects registration for every other email and assigns the trusted owner role to the approved account.
@@ -20,7 +20,7 @@
 2. Supabase Auth validates the email/password and issues the session.
 3. The browser uses only the public publishable key. It never receives a service-role key.
 4. Database requests use the user's access token.
-5. Every admin table has RLS enabled and forced. Policies require both the exact owner email and the trusted app_metadata.roles owner claim.
+5. Every admin table has RLS enabled and forced. Policies require the private owner-allowlist check and the trusted app_metadata.roles owner claim.
 6. Anonymous table access is revoked. Authenticated access is limited by RLS.
 7. The Edge Function gateway remains source-only and is not required by the current UI data path.
 
