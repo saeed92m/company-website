@@ -63,7 +63,7 @@ Out of scope until a separate approved specification:
 
 - Use email + password for initial administrator sign-in.
 - No public signup. Provision accounts through a verified, auditable operator process.
-- Require verified email for the initial owner account. TOTP is deferred and must not block email/password access.
+- Require verified email for the initial owner account. TOTP is not required for initial email/password access.
 - Do not ask for passwords, TOTP codes, recovery codes, or private credentials in chat.
 - Use trusted server-managed role claims or access-control records. Never trust browser-editable profile metadata.
 - Every API operation checks the current session, role, resource scope, and workflow state on the server.
@@ -271,7 +271,7 @@ Target request path:
 - Keep the public Astro site static.
 - The admin UI can be a protected, separately bundled route/application served as static assets. It must contain no privileged data at build time.
 - Use Supabase Auth email/password. Keep the public publishable key in the browser and enforce owner-only access through database RLS.
-- Every Edge Function must verify JWT, trusted role, MFA assurance, permission, resource scope, and workflow state.
+- Every server-side endpoint must verify JWT, trusted owner role, private allowlist, permission, resource scope, and workflow state. TOTP is not required for the initial owner login.
 - Keep platform JWT verification enabled where supported and also validate the user and authorization claims in the function.
 - Use publishable client keys only in browser code.
 - Never use service-role/secret keys in browser code, static build variables, public GitHub Actions logs, or client requests.
@@ -289,7 +289,7 @@ Threat model must cover:
 - Credential stuffing, brute force, account enumeration, phishing, MFA fatigue, recovery abuse, stolen sessions, role escalation, insecure direct object references, RLS mistakes, injection, stored XSS, CSRF where applicable, malicious uploads, export exfiltration, webhook spoofing/replay, supply-chain compromise, insider misuse, and backup compromise.
 
 Minimum controls:
-- TOTP MFA for all privileged accounts; step-up verification for role grants, bulk export, destructive actions, and recovery.
+- Use a strong password and verified owner email for the initial release. TOTP and step-up verification are deferred optional enhancements.
 - Verified invitations; no public registration.
 - Rate limits by identity, IP, and action, with generic responses and alerting.
 - Secure, HttpOnly cookie session design if a server session proxy is introduced; otherwise follow the provider's documented token storage and XSS protections. Do not invent a custom token protocol.
@@ -351,8 +351,8 @@ Minimum controls:
 **Exit:** no unresolved architecture conflict; no production changes.
 
 ### Phase 1 — identity and security foundation
-- Confirm Auth provider settings, email verification, password policy, MFA enrollment, session lifetime, rate limits, recovery, and owner provisioning.
-- Implement login, logout, TOTP enrollment/challenge, session expiry, access review, and revocation.
+- Confirm Auth provider settings, email verification, password policy, session lifetime, rate limits, recovery, and owner provisioning. MFA is not an initial login requirement.
+- Implement email/password login, logout, session expiry, access review, and revocation. TOTP enrollment is deferred.
 - Implement protected API middleware and negative integration tests.
 - Implement append-only audit events before any privileged mutation.
 
