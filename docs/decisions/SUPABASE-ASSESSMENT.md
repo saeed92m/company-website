@@ -57,3 +57,17 @@ A named feature requirement, cost/architecture comparison, security and privacy 
 - 2026-10-14: Replaced the stale “no projects” statement with the observed connected project state. Confirmed the project is provisioned but intentionally not integrated; read-only schema inventory and both Supabase advisor checks completed.
 - 2026-10-14: Verified the remote migration SQL and current function ACL match. Documented the repository provenance gap without adding an unreviewed migration or changing the database.
 - 2026-10-12: Added initial assessment; no website code or hosting changes.
+
+
+## Migration provenance reconciliation — 2026-12-09
+
+The read-only remote migration inventory identifies version `20261014120423`, name `revoke_public_execution_on_rls_auto_enable`. The exact remote statement was inspected and is now recorded in `supabase/migrations/20261014120423_revoke_public_execution_on_rls_auto_enable.sql` as a source-control provenance restoration.
+
+This commit does not execute the statement and does not change the remote database. Before any future schema migration:
+- compare the repository migration list with the remote migration history;
+- verify the function definition, event trigger, and grants against the live database;
+- use a non-production validation project or branch where available;
+- test RLS and grants with anonymous, ordinary-user, and privileged identities;
+- prepare and verify backup and rollback procedures.
+
+The migration file restores traceability for the one known remote migration. It does not establish that the full database schema is reconciled or authorize production DDL.

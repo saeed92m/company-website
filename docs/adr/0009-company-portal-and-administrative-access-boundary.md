@@ -86,3 +86,10 @@ This is a target scope. It does not mean these modules exist today.
 ## Reconsideration triggers
 
 Revisit this decision if the website moves from static hosting to a server-rendered platform or if a concrete CMS/API requirement changes the integration boundary.
+
+
+## Supersession note — 2026-12-09
+
+The earlier portal proposal above is retained as historical decision context. The standalone website administration product, initial email/password authentication, disabled public registration, mandatory administrator TOTP MFA, and staged CMS/CRM/ERP scope are governed by [ADR-0010 — Standalone Website Administration Platform](0010-standalone-website-administration-platform.md).
+
+Where this historical proposal conflicts with ADR-0010 (including username-based sign-in), ADR-0010 takes precedence. The website administration gateway is a source-controlled, read-only authorization foundation only. It is not deployed and does not authorize access to application data.

@@ -1,0 +1,69 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  hasAdminRole,
+  isAllowedMethod,
+  isAllowedOrigin,
+  resolvePublishableKey,
+} from "./policy.js";
+
+const origins = new Set([
+  "https://saeed92m.github.io",
+  "http://localhost:4321",
+  "http://127.0.0.1:4321",
+]);
+
+test("allows non-browser requests without an Origin header", () => {
+  assert.equal(isAllowedOrigin(null, origins), true);
+});
+
+test("allows only exact configured browser origins", () => {
+  assert.equal(isAllowedOrigin("https://saeed92m.github.io", origins), true);
+  assert.equal(isAllowedOrigin("http://localhost:4321", origins), true);
+  assert.equal(isAllowedOrigin("https://evil.example", origins), false);
+  assert.equal(isAllowedOrigin("https://saeed92m.github.io.evil.example", origins), false);
+  assert.equal(isAllowedOrigin("https://SAEED92M.github.io", origins), false);
+});
+
+test("rejects malformed Origin values", () => {
+  assert.equal(isAllowedOrigin(undefined, origins), false);
+  assert.equal(isAllowedOrigin(42, origins), false);
+});
+
+test("allows only GET for the read-only gateway", () => {
+  assert.equal(isAllowedMethod("GET"), true);
+  for (const method of ["POST", "PUT", "PATCH", "DELETE", "get", "OPTIONS", ""]) {
+    assert.equal(isAllowedMethod(method), false);
+  }
+});
+
+test("accepts admin and owner roles from trusted app metadata", () => {
+  assert.equal(hasAdminRole({ roles: ["admin"] }), true);
+  assert.equal(hasAdminRole({ roles: ["owner"] }), true);
+  assert.equal(hasAdminRole({ roles: ["user", "admin"] }), true);
+});
+
+test("rejects ordinary, missing, and malformed role claims", () => {
+  for (const metadata of [
+    { roles: ["user"] }, { roles: [] }, {}, null, undefined,
+    { roles: "admin" }, ["admin"],
+  ]) assert.equal(hasAdminRole(metadata), false);
+});
+
+test("prefers the modern publishable key", () => {
+  assert.equal(
+    resolvePublishableKey('{"default":"sb_publishable_example"}', "legacy-anon"),
+    "sb_publishable_example",
+  );
+});
+
+test("uses the legacy anon key only as a compatibility fallback", () => {
+  assert.equal(resolvePublishableKey(null, "legacy-anon"), "legacy-anon");
+  assert.equal(resolvePublishableKey('{"other":"named-key"}', "legacy-anon"), "legacy-anon");
+});
+
+test("rejects missing or malformed public key configuration", () => {
+  assert.equal(resolvePublishableKey(null, null), null);
+  assert.equal(resolvePublishableKey("{not-json", null), null);
+  assert.equal(resolvePublishableKey('{"default":""}', ""), null);
+});

@@ -80,6 +80,7 @@ jobs:
             "/"
             "/sitemap.xml"
             "/robots.txt"
+            "/admin/"
           )
 
           for locale in "${locales[@]}"; do
@@ -108,6 +109,12 @@ jobs:
               exit 1
             fi
             echo "PASS ${route}: HTTP 200"
+          done
+
+          for route in "/admin/"; do
+            html="$(curl -L -sS --retry 3 --retry-delay 2 "$base$route")"
+            grep -Fq 'name="robots" content="noindex,nofollow"' <<< "$html"
+            echo "PASS $route: admin route is noindex"
           done
 
           for locale in "${locales[@]}"; do
