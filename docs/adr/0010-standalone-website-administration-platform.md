@@ -121,4 +121,4 @@ Revisit this ADR if:
 
 ## Implementation addendum — 2026-12-09
 
-The initial admin route is /admin/. It uses Supabase email/password Auth and the public publishable key. The first-account setup is restricted by a database trigger to saeed.m92x@gmail.com; the trigger assigns the trusted owner role. All seven initial CMS/CRM/ERP tables have RLS enabled and forced. The first account has not yet been created. The initial release does not require TOTP.
+The initial admin route is /admin/. It uses Supabase email/password Auth and the public publishable key. The first-account setup is restricted by a database trigger that reads the private owner allowlist; the trigger assigns the trusted owner role. All seven initial CMS/CRM/ERP tables have RLS enabled and forced. The first account has not yet been created. The initial release does not require TOTP.
