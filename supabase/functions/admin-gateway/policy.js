@@ -13,13 +13,6 @@ export function hasAdminRole(appMetadata) {
   return Array.isArray(roles) && roles.some((role) => role === "admin" || role === "owner");
 }
 
-export function hasVerifiedTotpAal2(assurance, assuranceError) {
-  if (assuranceError || !assurance || assurance.currentLevel !== "aal2") return false;
-  const methods = assurance.currentAuthenticationMethods;
-  return Array.isArray(methods) && methods.some(
-    (entry) => entry !== null && typeof entry === "object" && entry.method === "totp",
-  );
-}
 
 export function resolvePublishableKey(encodedKeys, legacyAnonKey) {
   if (typeof encodedKeys === "string" && encodedKeys.length > 0) {
