@@ -1,6 +1,6 @@
 # Administration Data Model & RLS Design — v1
 
-- **Status:** Design only; no database DDL has been applied.
+- **Status:** Initial owner-only CMS/CRM/ERP schema implemented; this document's expanded model remains the target design.
 - **Date:** 2026-12-09
 - **Owner:** CEO / Product Owner
 - **Scope:** First secure CMS vertical slice, shared audit foundation, and expansion boundaries for CRM/ERP.
@@ -17,7 +17,7 @@
 7. Require both a trusted admin/owner role and AAL2 for administrative access. The RLS policy must be restrictive for the AAL2 requirement so another permissive policy cannot bypass it.
 8. Keep drafts and private media out of anonymous/public access. The current public `site_assets` bucket is not suitable for contracts, HR, CRM attachments, or draft content.
 9. Preserve revisions. A rollback creates a new revision; it does not rewrite or delete historical content.
-10. Do not create tables until migration provenance, policy tests, and an isolated validation database are available.
+10. The owner explicitly authorized the zero-cost additive migration on the existing project. The migration passed a transaction-wrapped syntax check and was applied. Further schema changes still require tests and review.
 
 ## 2. First vertical slice: CMS
 
@@ -190,10 +190,16 @@ Tests must also cover:
 ## 9. Current execution status
 
 - Design document: completed in this branch.
-- CMS tables: not created.
-- RLS policies: not created.
+- Initial CMS/CRM/ERP tables: 7 created in the existing website Supabase project.
+- RLS: enabled and forced on all 7 tables.
 - Audit storage: not created.
 - Private storage bucket: not created.
-- Production changes: none.
+- Auth owner account: not created yet.
+- Paid resources: none created.
 
 A Supabase development branch has a quoted compute charge of **US$0.01344 per hour** for this organization. It is not created until the owner explicitly approves that charge. Do not assume a zero-cost isolated database is available.
+
+
+## Implemented initial schema
+
+The first additive migration is 20261209120000_website_admin_core.sql. It creates admin_cms_pages, crm_leads, crm_contacts, crm_activities, erp_projects, erp_tasks, and erp_expenses. This is a practical initial schema and does not yet implement all revision, approval, procurement, inventory, HR, contract, audit and reporting entities in the target design.
