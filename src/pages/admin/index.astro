@@ -1,40 +1,566 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>پنل مدیریت | کیهان</title>
-<style>
-:root{font-family:Vazirmatn,system-ui;color-scheme:dark;--bg:#07111e;--p:#0d1b2b;--p2:#132943;--line:#263c54;--t:#e8f0fa;--m:#9aabc0;--b:#2876d5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#12345a,transparent 38%),var(--bg);color:var(--t);font-size:14px}button,input,select,textarea{font:inherit}.wrap{width:min(1180px,calc(100% - 28px));margin:auto;padding:24px 0}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.mark{width:42px;height:42px;border:1px solid #4779b5;border-radius:12px;display:grid;place-items:center;color:#8dc2ff;font-weight:900}.brand small,.muted,small{color:var(--m)}.login{max-width:440px;margin:7vh auto;background:var(--p);border:1px solid var(--line);border-radius:18px;padding:26px}h1{font-size:24px;margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}.sub{color:var(--m);line-height:1.9;margin:0 0 22px}.field{margin-bottom:14px}label{display:block;margin-bottom:6px;color:#c5d2e1}input,select,textarea{width:100%;background:#081523;color:var(--t);border:1px solid var(--line);border-radius:9px;padding:10px 12px}textarea{min-height:80px}.btn{background:var(--b);border:0;color:white;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.secondary{background:#1b3049;border:1px solid var(--line)}.danger{background:#5b2630}.wide{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.msg{padding:10px 12px;border-radius:9px;background:#172b40;margin-top:12px;line-height:1.8}.err{background:#3a1c26}.ok{background:#12352c}[hidden]{display:none!important}.app{display:grid;grid-template-columns:215px minmax(0,1fr);gap:18px}aside,.panel,.stat{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:15px}aside{position:sticky;top:15px;height:max-content}.nav{display:grid;gap:4px;margin:14px 0}.nav button{background:transparent;color:var(--m);border:0;text-align:right;padding:9px;border-radius:8px;cursor:pointer}.nav button.active,.nav button:hover{background:var(--p2);color:white}.main{min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.stat strong{display:block;font-size:26px;margin-top:6px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.span{grid-column:1/-1}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:15px}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#102239;color:#b9d1ed}td{overflow-wrap:anywhere}.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.empty{text-align:center;color:var(--m);padding:22px}@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:static}.nav{grid-template-columns:repeat(3,1fr)}.nav button{text-align:center}}@media(max-width:520px){.formgrid{grid-template-columns:1fr}.span{grid-column:auto}.stats{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}}
-</style></head><body><main class="wrap">
-<section id="login" class="login"><div class="brand"><div class="mark">K</div><div><b>پیشگامان نواندیش فناورگستر کیهان</b><br/><small>سامانه مدیریت شرکت</small></div></div><h1>ورود به پنل مدیریت</h1><p class="sub">با ایمیل مدیر و رمز عبور شخصی وارد شو.</p><form id="loginForm"><div class="field"><label>ایمیل مدیر</label><input id="email" type="email" placeholder="ایمیل مدیر" autocomplete="username" required/></div><div class="field"><label>رمز عبور</label><input id="password" type="password" minlength="8" autocomplete="current-password" required/></div><button class="btn wide" id="loginBtn">ورود</button></form><div class="actions"><button class="btn secondary wide" id="setupBtn" type="button">ساخت حساب اولیه مدیر</button></div><div id="loginMsg" class="msg" hidden role="status" aria-live="polite"></div><p class="muted">ساخت حساب فقط برای ایمیل تأییدشده در فهرست خصوصی مدیران مجاز است. رمز عبور در این سایت ذخیره نمی‌شود.</p></section>
-<section id="app" hidden><div class="brand"><div class="mark">K</div><div><b>پنل مدیریت کیهان</b><br/><small>وب‌سایت، CRM و ERP</small></div></div><div class="app"><aside><b>مدیریت سامانه</b><br/><small id="who"></small><nav class="nav" id="nav"><button class="active" data-s="home">نمای کلی</button><button data-s="cms">مدیریت محتوا</button><button data-s="leads">سرنخ‌های CRM</button><button data-s="contacts">مخاطبان</button><button data-s="activities">فعالیت‌ها</button><button data-s="projects">پروژه‌ها</button><button data-s="tasks">وظایف</button><button data-s="expenses">هزینه‌ها</button></nav><button class="btn secondary wide" id="logout">خروج</button></aside><div class="main"><div class="top"><div><h1 id="title">نمای کلی</h1><small>اطلاعات از پایگاه داده خوانده می‌شود.</small></div><button class="btn secondary" id="refresh">به‌روزرسانی</button></div><div id="content"></div><div id="appMsg" class="msg" hidden role="status" aria-live="polite"></div></div></div></section></main>
-<script is:inline type="module">
-const URL="https://jjypkzunhwtkxzeepgag.supabase.co",KEY="sb_publishable_z8oxNmTvgawcaBSzYAzwMQ_rzvhEIfi",$=id=>document.getElementById(id);let token=null,section="home";
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function msg(id,text,kind=""){const e=$(id);e.textContent=text;e.className="msg "+kind;e.hidden=false}function clear(id){$(id).hidden=true}
-async function auth(path,body){const r=await fetch(URL+"/auth/v1/"+path,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.msg||d.message||d.error_description||d.error||"عملیات احراز هویت انجام نشد.");return d}
-async function check(d){const r=await fetch(URL+"/auth/v1/user",{headers:{apikey:KEY,Authorization:"Bearer "+d.access_token}});if(!r.ok)throw Error("نشست معتبر نیست.");const u=await r.json();if(!Array.isArray(u.app_metadata?.roles)||!u.app_metadata.roles.includes("owner"))throw Error("این حساب اجازه ورود ندارد.");return u}
-function enter(d,user){token=d.access_token;$("login").hidden=true;$("app").hidden=false;$("who").textContent=user.email||"";show("home")}
-async function signIn(){const email=$("email").value.trim().toLowerCase(),password=$("password").value;const d=await auth("token?grant_type=password",{email,password});const user=await check(d);enter(d,user)}
-async function signUp(){const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email)throw Error("ایمیل را وارد کن.");if(password.length<8)throw Error("رمز عبور باید حداقل ۸ نویسه داشته باشد.");const d=await auth("signup?redirect_to="+encodeURIComponent(location.href),{email,password});if(d.access_token){const user=await check(d);enter(d,user)}else msg("loginMsg","درخواست ساخت حساب ثبت شد. اگر تأیید ایمیل فعال است، لینک تأیید را باز کن و سپس وارد شو.","ok")}
-const H=()=>({apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json"});
-async function api(t,q="",opt={}){const r=await fetch(URL+"/rest/v1/"+t+(q?"?"+q:""),{method:opt.method||"GET",headers:{...H(),...(opt.returning?{Prefer:"return=representation"}:{})},body:opt.body?JSON.stringify(opt.body):undefined});const d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.message||d?.details||"خطا در خواندن یا نوشتن داده.");return d}
-const C={
-cms:{title:"مدیریت محتوا",table:"admin_cms_pages",cols:[["title","عنوان"],["locale","زبان"],["slug","نشانی"],["status","وضعیت"]],fields:[["title","عنوان","text",1],["locale","زبان","select",1,"fa,en,ar,ru,de,zh,fr,es"],["slug","نشانی","text",1],["status","وضعیت","select",1,"draft,published,archived"],["seo_title","عنوان SEO","text"],["seo_description","توضیح SEO","text"],["body","متن","textarea"]]},
-leads:{title:"سرنخ‌های CRM",table:"crm_leads",cols:[["full_name","نام"],["email","ایمیل"],["organization","سازمان"],["status","مرحله"],["source","منبع"]],fields:[["full_name","نام","text",1],["email","ایمیل","email"],["phone","تلفن","text"],["organization","سازمان","text"],["source","منبع","text"],["status","مرحله","select",1,"new,contacted,qualified,proposal,won,lost"],["next_follow_up","پیگیری بعدی","date"],["notes","یادداشت","textarea"]]},
-contacts:{title:"مخاطبان",table:"crm_contacts",cols:[["full_name","نام"],["email","ایمیل"],["phone","تلفن"],["organization","سازمان"],["position","سمت"]],fields:[["full_name","نام","text",1],["email","ایمیل","email"],["phone","تلفن","text"],["organization","سازمان","text"],["position","سمت","text"],["notes","یادداشت","textarea"]]},
-activities:{title:"فعالیت‌های CRM",table:"crm_activities",cols:[["activity_type","نوع"],["subject","موضوع"],["occurred_at","زمان"],["details","شرح"]],fields:[["activity_type","نوع","select",1,"call,email,meeting,note,task"],["subject","موضوع","text",1],["occurred_at","زمان","datetime-local"],["details","شرح","textarea"]]},
-projects:{title:"پروژه‌ها",table:"erp_projects",cols:[["code","کد"],["name","نام"],["domain","حوزه"],["status","وضعیت"],["target_date","موعد"]],fields:[["code","کد","text"],["name","نام پروژه","text",1],["domain","حوزه","select",1,"Astronomy,Aerospace,Remote Sensing,Energy,Artificial Intelligence,Motorsport,Microbiology & Biotechnology,Sports Science & Human Performance,General"],["status","وضعیت","select",1,"planned,active,on_hold,completed,cancelled"],["start_date","شروع","date"],["target_date","موعد","date"],["budget","بودجه","number"],["currency","واحد پول","text"],["description","شرح","textarea"]]},
-tasks:{title:"وظایف",table:"erp_tasks",cols:[["title","عنوان"],["status","وضعیت"],["priority","اولویت"],["due_date","موعد"]],fields:[["title","عنوان","text",1],["status","وضعیت","select",1,"todo,in_progress,blocked,done,cancelled"],["priority","اولویت","select",1,"low,normal,high,urgent"],["due_date","موعد","date"],["description","شرح","textarea"]]},
-expenses:{title:"هزینه‌های مدیریتی",table:"erp_expenses",cols:[["description","شرح"],["amount","مبلغ"],["currency","واحد"],["expense_date","تاریخ"],["status","وضعیت"]],fields:[["description","شرح","text",1],["amount","مبلغ","number",1],["currency","واحد پول","text"],["expense_date","تاریخ","date"],["status","وضعیت","select",1,"submitted,approved,rejected,paid"],["notes","یادداشت","textarea"]]}
-};
-function field(f){const [n,l,t,req,opts]=f;let c=t==="textarea"?'<textarea name="'+n+'"></textarea>':t==="select"?'<select name="'+n+'">'+opts.split(",").map(x=>'<option>'+esc(x)+'</option>').join("")+'</select>':'<input name="'+n+'" type="'+t+'" '+(t==="number"?'min="0" step="0.01"':"")+'>';return '<div class="field '+(t==="textarea"?"span":"")+'"><label>'+esc(l)+'</label>'+c+'</div>'}
-async function home(){const ts=["admin_cms_pages","crm_leads","crm_contacts","erp_projects","erp_tasks","erp_expenses"],names=["صفحات محتوا","سرنخ CRM","مخاطبان","پروژه‌ها","وظایف","هزینه‌ها"],rs=await Promise.all(ts.map(t=>api(t,"select=id")));$("content").innerHTML='<div class="stats">'+rs.map((r,i)=>'<div class="stat"><small>'+names[i]+'</small><strong>'+r.length+'</strong></div>').join("")+'</div><div class="panel"><h2>پنل مدیریت آماده استفاده است</h2><p class="sub">محتوا، CRM و بخش‌های پایه ERP را از منوی کناری مدیریت کن.</p><p class="muted">بخش مالی فعلاً برای بودجه و هزینه‌های مدیریتی است؛ حسابداری قانونی و حقوق و دستمزد در این نسخه فعال نیست.</p></div>'}
-async function module(k){const c=C[k],rows=await api(c.table,"select=*&order=created_at.desc");$("content").innerHTML='<div class="panel"><div class="head"><h2>'+c.title+'</h2><small>'+rows.length+' رکورد</small></div><form id="record"><div class="formgrid">'+c.fields.map(field).join("")+'</div><div class="actions"><button class="btn">ثبت اطلاعات</button></div></form></div><div class="panel"><h2>فهرست اطلاعات</h2><div class="tablewrap"><table><thead><tr>'+c.cols.map(x=>'<th>'+x[1]+'</th>').join("")+'<th>عملیات</th></tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+c.cols.map(x=>'<td>'+esc(r[x[0]])+'</td>').join("")+'<td><div class="actions"><button class="btn secondary" data-edit="'+r.id+'">ویرایش</button><button class="btn danger" data-del="'+r.id+'">حذف</button></div></td></tr>').join(""):'<tr><td class="empty" colspan="'+(c.cols.length+1)+'">رکوردی ثبت نشده است.</td></tr>')+'</tbody></table></div></div>';
-$("record").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const d=Object.fromEntries(new FormData(e.currentTarget).entries());Object.keys(d).forEach(x=>{if(d[x]==="")delete d[x]});if(d.amount!==undefined)d.amount=Number(d.amount);if(d.budget!==undefined)d.budget=Number(d.budget);if(d.occurred_at)d.occurred_at=new Date(d.occurred_at).toISOString();const editId=e.currentTarget.dataset.editId;if(editId)await api(c.table,"id=eq."+encodeURIComponent(editId),{method:"PATCH",body:d});else await api(c.table,"",{method:"POST",body:d});msg("appMsg",editId?"تغییرات ذخیره شد.":"اطلاعات ثبت شد.","ok");await module(k)}catch(err){msg("appMsg",err.message,"err")}finally{b.disabled=false}});
-$("content").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{const row=rows.find(r=>r.id===b.dataset.edit);if(!row)return;const form=$("record");c.fields.forEach(([name])=>{if(form.elements[name])form.elements[name].value=row[name]??""});form.dataset.editId=row.id;form.querySelector("button[type=submit]").textContent="ذخیره تغییرات";form.scrollIntoView({behavior:"smooth",block:"start"});}));
-$("content").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("این رکورد حذف شود؟"))return;try{await api(c.table,"id=eq."+encodeURIComponent(b.dataset.del),{method:"DELETE"});msg("appMsg","رکورد حذف شد.","ok");await module(k)}catch(err){msg("appMsg",err.message,"err")}}))}
-async function show(k){section=k;document.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("active",b.dataset.s===k));$("title").textContent=k==="home"?"نمای کلی":C[k].title;clear("appMsg");try{if(k==="home")await home();else await module(k)}catch(e){$("content").innerHTML='<div class="panel">بارگذاری انجام نشد.</div>';msg("appMsg",e.message,"err")}}
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;clear("loginMsg");try{await signIn()}catch(e){msg("loginMsg",e.message,"err")}finally{$("loginBtn").disabled=false}});
-$("setupBtn").addEventListener("click",async()=>{const b=$("setupBtn");b.disabled=true;clear("loginMsg");try{await signUp()}catch(e){msg("loginMsg",e.message,"err")}finally{b.disabled=false}});
-$("logout").addEventListener("click",async()=>{try{if(token)await fetch(URL+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+token}})}finally{token=null;$("app").hidden=true;$("login").hidden=false;$("password").value=""}});
-$("refresh").addEventListener("click",()=>show(section));$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)show(b.dataset.s)});
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <title>پنل مدیریت | پیشگامان کیهان</title>
+  <style>
+    @font-face{font-family:Vazirmatn;font-style:normal;font-weight:100 900;font-display:swap;src:url('../../assets/fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+    @font-face{font-family:Vazirmatn;font-style:normal;font-weight:100 900;font-display:swap;src:url('../../assets/fonts/vazirmatn-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-036F,U+2000-206F,U+20AC,U+2122}
+    :root{font-family:Vazirmatn,system-ui,sans-serif;color-scheme:dark;--bg:#07111d;--surface:#0d1b2b;--surface2:#12243a;--surface3:#192e47;--line:#233a52;--text:#e7eff9;--muted:#91a4ba;--accent:#5ba6f5;--accent2:#2c79ce;--green:#4dc59a;--amber:#e6b75e;--red:#ef7780;--radius:18px;--shadow:0 18px 55px #0005}*{box-sizing:border-box}html{min-width:320px;background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 88% 0%,#15375a 0,transparent 36%),radial-gradient(ellipse at 12% 100%,#102a45 0,transparent 32%),var(--bg);color:var(--text);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.hidden,[hidden]{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}.btn{border:1px solid transparent;border-radius:11px;padding:10px 16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#061321;font-weight:800;transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:var(--surface3);border-color:var(--line);color:var(--text)}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}.btn.danger{background:#5b2931;border-color:#87404a;color:#ffe3e5}.btn.wide{width:100%}.field{display:grid;gap:7px;min-width:0}.field label{color:#bdcddd;font-size:13px;font-weight:650}.field input,.field select,.field textarea,.searchbox input{width:100%;min-width:0;background:#071523;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5ba6f51c}.field textarea{min-height:108px;resize:vertical;line-height:1.9}.field input::placeholder,.field textarea::placeholder{color:#5e7188}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.form-grid .span{grid-column:1/-1}.card{background:linear-gradient(150deg,#12243aeb,#0b1928f2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.auth-shell{width:min(500px,calc(100% - 30px));margin:8vh auto;padding:28px}.brand{display:flex;align-items:center;gap:13px;margin-bottom:26px}.brand-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(140deg,#2e669e,#16314e);border:1px solid #4779a9;color:#d7eaff;font-size:21px;font-weight:900}.brand-title{font-weight:850;font-size:15px}.brand-sub{color:var(--muted);font-size:12px}.auth-shell h1{font-size:24px;margin:0 0 7px}.auth-shell>p{line-height:1.9}.auth-form{display:grid;gap:15px;margin-top:22px}.auth-actions{display:grid;gap:9px;margin-top:14px}.message{padding:12px 14px;border-radius:12px;background:#172b40;border:1px solid #29425b;line-height:1.8;margin-top:14px}.message.success{background:#0d3028;border-color:#1a614e;color:#b4f3d9}.message.error{background:#3b2028;border-color:#793b46;color:#ffd0d3}.mfa-box{display:grid;gap:16px;margin-top:20px}.qr-wrap{display:grid;place-items:center;background:#f7fafc;border-radius:14px;padding:16px;width:max-content;max-width:100%;margin:auto}.qr-wrap img{width:220px;height:220px;max-width:100%}.secret{direction:ltr;text-align:center;overflow-wrap:anywhere;border:1px dashed #4f6d89;border-radius:10px;padding:12px;background:#071523;font-size:13px;user-select:all}.shell{width:min(1460px,calc(100% - 36px));margin:auto;padding:26px 0 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.topbar h1{font-size:23px;margin:0 0 4px}.topbar small{color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.user-pill{display:flex;align-items:center;gap:10px;background:#0d1d2e;border:1px solid var(--line);border-radius:13px;padding:8px 12px}.user-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#1a3d60;color:#cce5ff;font-weight:900}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}.sidebar{padding:16px;position:sticky;top:16px}.sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:4px 5px 14px;border-bottom:1px solid var(--line)}.sidebar-head strong{font-size:14px}.nav{display:grid;gap:5px;margin:14px 0}.nav button{display:flex;align-items:center;gap:11px;width:100%;background:transparent;color:#a9b9ca;border:1px solid transparent;border-radius:11px;padding:10px 11px;text-align:right}.nav button:hover{background:#162b42;color:var(--text)}.nav button.active{background:#17314d;border-color:#2c5277;color:#e4f2ff}.nav-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#203a55;color:#9fcfff;font-size:12px;font-weight:850}.nav-caption{padding:12px 8px 5px;color:#637b95;font-size:11px;font-weight:750}.sidebar-foot{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.main{min-width:0;display:grid;gap:16px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:3px 2px}.page-head h2{margin:0 0 5px;font-size:21px}.page-head p{margin:0;color:var(--muted);line-height:1.8}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{padding:17px 18px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:#5ba6f514;left:-18px;bottom:-24px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:27px;font-weight:850;margin-top:7px;font-variant-numeric:tabular-nums}.stat-foot{font-size:11px;color:#6d859d;margin-top:3px}.panel{padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{font-size:16px;margin:0}.panel-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.searchbox{display:flex;align-items:center;gap:8px;width:min(330px,100%);background:#071523;border:1px solid var(--line);border-radius:11px;padding:0 10px}.searchbox input{border:0;background:transparent;box-shadow:none!important}.checkline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:12px 13px;text-align:right;border-bottom:1px solid #20344a;vertical-align:middle}th{background:#142940;color:#a9c6e2;font-size:12px;font-weight:750;white-space:nowrap}td{font-size:13px;color:#d5e1ed}tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff06}.empty{padding:30px;text-align:center;color:var(--muted)}.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#21364d;border:1px solid #38526d;color:#c8d9e9;font-size:11px;white-space:nowrap}.badge.good{background:#10372e;border-color:#286a56;color:#b7f2d9}.badge.warn{background:#3b3020;border-color:#735a2e;color:#f5d99c}.badge.bad{background:#40242b;border-color:#77414b;color:#ffd0d4}.row-actions{display:flex;gap:6px}.icon-btn{border:1px solid var(--line);background:#13273c;color:#bcd0e2;border-radius:8px;padding:6px 9px;font-size:12px}.icon-btn:hover{background:#1c3855}.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;color:var(--muted);font-size:12px}.pagination-actions{display:flex;gap:8px}.form-panel{margin-bottom:15px}.form-actions{display:flex;justify-content:flex-start;align-items:center;gap:9px;margin-top:15px}.callout{padding:14px 15px;border-radius:12px;border:1px solid #375674;background:#132a41;color:#c7dced;line-height:1.8}.callout strong{color:#e5f3ff}.dashboard-intro{padding:22px;background:linear-gradient(125deg,#143b5e,#10243a 65%,#0d1b2b)}.dashboard-intro h2{margin:0 0 8px;font-size:22px}.dashboard-intro p{margin:0;color:#b4c9dc;line-height:1.9;max-width:740px}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.quick-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0b1928}.quick-item strong{font-size:13px}.quick-item span{color:var(--muted);font-size:12px}.spinner{width:16px;height:16px;border:2px solid #7992ac55;border-top-color:var(--accent);border-radius:50%;display:inline-block;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.toast{position:fixed;bottom:22px;left:22px;z-index:20;max-width:min(450px,calc(100% - 44px));padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#10243a;box-shadow:var(--shadow);line-height:1.8}.toast.success{border-color:#286a56}.toast.error{border-color:#87404a}@media(max-width:980px){.layout{grid-template-columns:210px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.shell{width:min(100% - 22px,680px);padding-top:15px}.layout{grid-template-columns:1fr}.sidebar{position:static;padding:11px}.sidebar-head{padding-bottom:8px}.nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.nav button{justify-content:center;text-align:center;padding:8px 5px;font-size:12px}.nav-icon{display:none}.nav-caption{display:none}.sidebar-foot{padding-top:10px;margin-top:10px}.topbar{align-items:flex-start}.topbar h1{font-size:19px}.top-actions{flex-wrap:wrap;justify-content:flex-end}.user-pill{font-size:11px}.panel{padding:14px}.page-head{flex-direction:column}.quick-grid{grid-template-columns:1fr}}@media(max-width:480px){.auth-shell{padding:20px;margin:4vh auto}.form-grid{grid-template-columns:1fr}.form-grid .span{grid-column:auto}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:23px}.topbar{flex-direction:column}.top-actions{width:100%;justify-content:space-between}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch}.toolbar-left,.toolbar-right{width:100%}.searchbox{width:100%}.pagination{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main id="loginView" class="auth-shell card">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">K</div><div><div class="brand-title">پیشگامان نواندیش فناورگستر کیهان</div><div class="brand-sub">سامانه مدیریت شرکت</div></div></div>
+    <h1>ورود امن به پنل مدیریت</h1>
+    <p class="muted">با حساب مدیر وارد شو. برای دسترسی به داده‌ها، تأیید دومرحله‌ای نیز لازم است.</p>
+    <form id="loginForm" class="auth-form">
+      <div class="field"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required maxlength="254" placeholder="ایمیل حساب مدیر" /></div>
+      <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required minlength="8" /></div>
+      <button id="loginButton" class="btn wide" type="submit">ورود</button>
+    </form>
+    <div class="auth-actions"><button id="forgotButton" class="btn secondary wide" type="button">فراموشی رمز عبور</button></div>
+    <div id="loginMessage" class="message" role="status" aria-live="polite" hidden></div>
+    <p class="small muted">ثبت‌نام عمومی غیرفعال است. فقط حساب‌های تأییدشده در فهرست خصوصی مدیران می‌توانند وارد شوند.</p>
+  </main>
 
-</script></body></html>
+  <main id="mfaView" class="auth-shell card" hidden>
+    <div class="brand"><div class="brand-mark" aria-hidden="true">K</div><div><div class="brand-title">تأیید دومرحله‌ای</div><div class="brand-sub">دسترسی مالک سامانه</div></div></div>
+    <h1 id="mfaTitle">تأیید هویت مدیر</h1>
+    <p id="mfaDescription" class="muted">کد برنامه احراز هویت را وارد کن.</p>
+    <div id="enrollmentQr" class="qr-wrap" hidden><img id="qrImage" alt="کد QR برای ثبت حساب در برنامه احراز هویت" /></div>
+    <div id="enrollmentSecret" class="secret" hidden></div>
+    <div id="mfaFactorChooser" class="field" hidden><label for="mfaFactorChoice">انتخاب عامل تأیید</label><select id="mfaFactorChoice"></select><button id="changeMfaFactor" class="btn secondary" type="button">استفاده از عامل انتخاب‌شده</button></div>
+    <div id="mfaBox" class="mfa-box">
+      <form id="mfaForm" class="auth-form">
+        <div class="field"><label for="mfaCode">کد شش‌رقمی</label><input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required /></div>
+        <button id="mfaButton" class="btn wide" type="submit">تأیید کد</button>
+      </form>
+      <div id="mfaMessage" class="message" role="status" aria-live="polite" hidden></div>
+    </div>
+    <button id="cancelMfa" class="btn ghost wide" type="button">لغو و خروج</button>
+  </main>
+
+  <main id="recoveryView" class="auth-shell card" hidden>
+    <div class="brand"><div class="brand-mark" aria-hidden="true">K</div><div><div class="brand-title">بازیابی حساب مدیر</div><div class="brand-sub">تنظیم رمز عبور جدید</div></div></div>
+    <h1>رمز عبور جدید</h1>
+    <p class="muted">رمز جدید را وارد کن. پس از ذخیره، دوباره وارد شو و تأیید دومرحله‌ای را تکمیل کن.</p>
+    <form id="resetForm" class="auth-form">
+      <div class="field"><label for="newPassword">رمز عبور جدید</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required /></div>
+      <div class="field"><label for="confirmPassword">تکرار رمز عبور</label><input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required /></div>
+      <button class="btn wide" type="submit">ذخیره رمز عبور</button>
+    </form>
+    <div id="recoveryMessage" class="message" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <main id="appView" class="shell" hidden>
+    <header class="topbar">
+      <div><h1>پنل مدیریت کیهان</h1><small>مدیریت وب‌سایت، ارتباط با مشتریان و عملیات داخلی</small></div>
+      <div class="top-actions"><div class="user-pill"><div class="user-avatar" aria-hidden="true">K</div><div><strong>مدیر سامانه</strong><div id="userEmail" class="small muted"></div></div></div><button id="logoutButton" class="btn secondary" type="button">خروج</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar card">
+        <div class="sidebar-head"><strong>فضای کاری مدیر</strong><span class="badge good">مالک</span></div>
+        <nav id="navigation" class="nav" aria-label="بخش‌های پنل">
+          <div class="nav-caption">نمای کلی</div>
+          <button type="button" class="active" data-section="home"><span class="nav-icon">◫</span>نمای کلی</button>
+          <div class="nav-caption">محتوا و ارتباط با مشتری</div>
+          <button type="button" data-section="cms"><span class="nav-icon">م</span>مدیریت محتوا</button>
+          <button type="button" data-section="leads"><span class="nav-icon">س</span>سرنخ‌های CRM</button>
+          <button type="button" data-section="contacts"><span class="nav-icon">ه</span>مخاطبان</button>
+          <button type="button" data-section="activities"><span class="nav-icon">ف</span>فعالیت‌ها</button>
+          <div class="nav-caption">عملیات سازمانی</div>
+          <button type="button" data-section="projects"><span class="nav-icon">پ</span>پروژه‌ها</button>
+          <button type="button" data-section="tasks"><span class="nav-icon">و</span>وظایف</button>
+          <button type="button" data-section="expenses"><span class="nav-icon">ه</span>هزینه‌ها</button>
+          <div class="nav-caption">امنیت و پیگیری</div>
+          <button type="button" data-section="audit"><span class="nav-icon">ر</span>گزارش رخدادها</button>
+          <button type="button" data-section="security"><span class="nav-icon">ا</span>امنیت حساب</button>
+        </nav>
+        <div class="sidebar-foot small muted">داده‌ها از مسیر API محافظت‌شده خوانده می‌شوند. حذف دائمی در پنل غیرفعال است.</div>
+      </aside>
+      <section class="main" aria-live="polite">
+        <div id="content"></div>
+        <div id="appMessage" class="message" role="status" aria-live="polite" hidden></div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script is:inline type="module">
+    const SUPABASE_URL = 'https://jjypkzunhwtkxzeepgag.supabase.co';
+    const PUBLISHABLE_KEY = 'sb_publishable_z8oxNmTvgawcaBSzYAzwMQ_rzvhEIfi';
+    const API_URL = `${SUPABASE_URL}/functions/v1/admin-gateway`;
+    const SITE_ORIGIN = 'https://saeed92m.github.io';
+    const BASE_PATH = '/company-website';
+    const $ = (id) => document.getElementById(id);
+    const state = { session: null, user: null, section: 'home', page: 0, pageSize: 25, search: '', includeArchived: false, rows: [], count: 0, editId: null, factorId: null, factorMode: 'challenge', factorReturnSection: 'app', challengeId: null, availableFactors: [], timer: null };
+
+    const labels = {
+      statuses: {
+        draft: 'پیش‌نویس', published: 'منتشرشده', archived: 'بایگانی‌شده',
+        new: 'جدید', contacted: 'تماس‌گرفته‌شده', qualified: 'تأییدشده', proposal: 'پیشنهاد ارسال‌شده', won: 'موفق', lost: 'ناموفق',
+        call: 'تماس', email: 'ایمیل', meeting: 'جلسه', note: 'یادداشت', task: 'وظیفه',
+        planned: 'برنامه‌ریزی‌شده', active: 'فعال', on_hold: 'متوقف', completed: 'تکمیل‌شده', cancelled: 'لغوشده',
+        todo: 'برای انجام', in_progress: 'در حال انجام', blocked: 'مسدود', done: 'انجام‌شده',
+        low: 'کم', normal: 'عادی', high: 'زیاد', urgent: 'فوری',
+        submitted: 'ثبت‌شده', approved: 'تأییدشده', rejected: 'ردشده', paid: 'پرداخت‌شده',
+        INSERT: 'ایجاد', UPDATE: 'ویرایش', DELETE: 'حذف سیستمی', ARCHIVE: 'بایگانی', RESTORE: 'بازیابی',
+      },
+      domains: {
+        Astronomy: 'نجوم', Aerospace: 'هوافضا', 'Remote Sensing': 'سنجش از دور', Energy: 'انرژی',
+        'Artificial Intelligence': 'هوش مصنوعی', Motorsport: 'مهندسی موتوراسپرت',
+        'Microbiology & Biotechnology': 'میکروبیولوژی و زیست‌فناوری',
+        'Sports Science & Human Performance': 'علوم ورزشی و عملکرد انسانی', General: 'عمومی',
+      },
+    };
+
+    const modules = {
+      cms: { title: 'مدیریت محتوا', subtitle: 'صفحه‌ها و محتوای چندزبانه وب‌سایت', table: 'admin_cms_pages', searchField: 'title', cols: [['title','عنوان'],['locale','زبان'],['slug','نشانی'],['status','وضعیت'],['updated_at','آخرین تغییر']], fields: [['title','عنوان','text',true],['locale','زبان','select',true,['fa','en','ar','ru','de','zh','fr','es']],['slug','نشانی','text',true],['status','وضعیت','select',true,['draft','published','archived']],['seo_title','عنوان SEO','text',false],['seo_description','توضیح SEO','textarea',false],['body','متن صفحه','textarea',false,'span']] },
+      leads: { title: 'سرنخ‌های CRM', subtitle: 'پیگیری درخواست‌ها و فرصت‌های اولیه مشتریان', table: 'crm_leads', searchField: 'full_name', cols: [['full_name','نام'],['email','ایمیل'],['organization','سازمان'],['status','مرحله'],['next_follow_up','پیگیری بعدی']], fields: [['full_name','نام و نام خانوادگی','text',true],['email','ایمیل','email',false],['phone','تلفن','tel',false],['organization','سازمان','text',false],['source','منبع آشنایی','text',false],['status','مرحله','select',true,['new','contacted','qualified','proposal','won','lost']],['next_follow_up','تاریخ پیگیری','date',false],['notes','یادداشت','textarea',false,'span']] },
+      contacts: { title: 'مخاطبان', subtitle: 'اطلاعات تماس و سازمان‌های مرتبط', table: 'crm_contacts', searchField: 'full_name', cols: [['full_name','نام'],['email','ایمیل'],['phone','تلفن'],['organization','سازمان'],['position','سمت']], fields: [['full_name','نام و نام خانوادگی','text',true],['email','ایمیل','email',false],['phone','تلفن','tel',false],['organization','سازمان','text',false],['position','سمت','text',false],['notes','یادداشت','textarea',false,'span']] },
+      activities: { title: 'فعالیت‌های CRM', subtitle: 'تاریخچه تماس‌ها، جلسه‌ها و یادداشت‌ها', table: 'crm_activities', searchField: 'subject', cols: [['activity_type','نوع'],['subject','موضوع'],['occurred_at','زمان'],['details','شرح']], fields: [['activity_type','نوع فعالیت','select',true,['call','email','meeting','note','task']],['subject','موضوع','text',true],['lead_id','سرنخ مرتبط','relation',false,'leads'],['contact_id','مخاطب مرتبط','relation',false,'contacts'],['occurred_at','زمان','datetime-local',false],['details','شرح','textarea',false,'span']] },
+      projects: { title: 'پروژه‌ها', subtitle: 'ثبت حوزه، وضعیت، زمان و بودجه مدیریتی پروژه‌ها', table: 'erp_projects', searchField: 'name', cols: [['code','کد'],['name','نام پروژه'],['domain','حوزه'],['status','وضعیت'],['target_date','موعد']], fields: [['code','کد پروژه','text',false],['name','نام پروژه','text',true],['domain','حوزه','select',true,['Astronomy','Aerospace','Remote Sensing','Energy','Artificial Intelligence','Motorsport','Microbiology & Biotechnology','Sports Science & Human Performance','General']],['status','وضعیت','select',true,['planned','active','on_hold','completed','cancelled']],['start_date','تاریخ شروع','date',false],['target_date','موعد','date',false],['budget','بودجه','number',false],['currency','واحد پول','text',false],['description','شرح پروژه','textarea',false,'span']] },
+      tasks: { title: 'وظایف', subtitle: 'برنامه‌ریزی و پیگیری کارهای اجرایی', table: 'erp_tasks', searchField: 'title', cols: [['title','عنوان'],['status','وضعیت'],['priority','اولویت'],['due_date','موعد']], fields: [['title','عنوان وظیفه','text',true],['project_id','پروژه مرتبط','relation',false,'projects'],['status','وضعیت','select',true,['todo','in_progress','blocked','done','cancelled']],['priority','اولویت','select',true,['low','normal','high','urgent']],['due_date','موعد','date',false],['description','شرح','textarea',false,'span']] },
+      expenses: { title: 'هزینه‌های مدیریتی', subtitle: 'ثبت و پیگیری هزینه‌ها؛ بدون حسابداری قانونی یا پرداخت بانکی', table: 'erp_expenses', searchField: 'description', cols: [['description','شرح'],['amount','مبلغ'],['currency','واحد'],['expense_date','تاریخ'],['status','وضعیت']], fields: [['description','شرح هزینه','text',true],['project_id','پروژه مرتبط','relation',false,'projects'],['amount','مبلغ','number',true],['currency','واحد پول','text',true],['expense_date','تاریخ','date',true],['status','وضعیت','select',true,['submitted','approved','rejected','paid']],['notes','یادداشت','textarea',false,'span']] },
+      audit: { title: 'گزارش رخدادها', subtitle: 'رویدادهای ثبت و تغییر داده‌ها؛ فقط خواندنی', table: 'admin_audit_events', searchField: 'resource_table', cols: [['occurred_at','زمان'],['action','عملیات'],['resource_table','بخش'],['record_id','شناسه رکورد']], fields: [] },
+    };
+
+    function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+    function decodeJwt(token) { try { const payload = token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'); return JSON.parse(decodeURIComponent(atob(payload).split('').map((c)=>`%${c.charCodeAt(0).toString(16).padStart(2,'0')}`).join(''))); } catch { return {}; } }
+    function showMessage(id, text, type='') { const node = $(id); node.textContent = text; node.className = `message ${type}`; node.hidden = false; }
+    function clearMessage(id) { $(id).hidden = true; }
+    function toast(text, type='success') { const node = $('toast'); node.textContent = text; node.className = `toast ${type}`; node.hidden = false; clearTimeout(node._timer); node._timer = setTimeout(()=>{node.hidden=true;}, 4200); }
+
+    async function authRequest(path, {method='POST', body, token=state.session?.access_token}={}) {
+      const headers = { apikey: PUBLISHABLE_KEY };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      if (body !== undefined) headers['Content-Type'] = 'application/json';
+      const response = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
+      const data = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(data.msg || data.message || data.error_description || 'درخواست احراز هویت انجام نشد.');
+      return data;
+    }
+
+    async function adminRequest(resource, {method='GET', params={}, action, id, record}={}) {
+      if (!state.session?.access_token) throw new Error('نشست مدیر پایان یافته است. دوباره وارد شو.');
+      const url = new URL(API_URL);
+      if (method === 'GET') {
+        url.searchParams.set('resource', resource);
+        for (const [key,value] of Object.entries(params)) if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, String(value));
+      }
+      const body = method === 'GET' ? undefined : JSON.stringify({resource, action, id, record});
+      const response = await fetch(url, {method, headers:{apikey:PUBLISHABLE_KEY,Authorization:`Bearer ${state.session.access_token}`, ...(body ? {'Content-Type':'application/json'}:{})}, body, cache:'no-store'});
+      const result = await response.json().catch(()=>({}));
+      if (!response.ok) {
+        if (response.status === 428) throw new Error('برای دسترسی به پنل باید تأیید دومرحله‌ای را کامل کنی.');
+        if (response.status === 429) throw new Error('تعداد درخواست‌ها زیاد است. یک دقیقه صبر کن و دوباره تلاش کن.');
+        if (response.status === 401) throw new Error('نشست معتبر نیست. دوباره وارد شو.');
+        throw new Error(result.message || result.error || 'عملیات انجام نشد.');
+      }
+      return result;
+    }
+
+    function saveSession(session) {
+      state.session = {
+        access_token: session.access_token,
+        refresh_token: session.refresh_token,
+        expires_in: Number(session.expires_in || 3600),
+        token_type: session.token_type || 'bearer',
+      };
+      scheduleRefresh();
+    }
+
+    function scheduleRefresh() {
+      clearTimeout(state.timer);
+      if (!state.session?.refresh_token) return;
+      const delay = Math.max(30000, (state.session.expires_in - 90) * 1000);
+      state.timer = setTimeout(async ()=>{
+        try {
+          const next = await authRequest('token?grant_type=refresh_token', {body:{refresh_token:state.session.refresh_token},token:null});
+          saveSession(next);
+          const claims = decodeJwt(next.access_token);
+          if (claims.aal !== 'aal2') await logout(false);
+        } catch { await logout(false); }
+      }, delay);
+    }
+
+    async function loadUser() {
+      const user = await authRequest('user', {method:'GET'});
+      if (!Array.isArray(user.app_metadata?.roles) || !user.app_metadata.roles.includes('owner')) {
+        await logout(false);
+        throw new Error('این حساب مجوز مالک سامانه را ندارد.');
+      }
+      state.user = user;
+      return user;
+    }
+
+    function showOnly(view) {
+      for (const id of ['loginView','mfaView','recoveryView','appView']) $(id).hidden = id !== view;
+    }
+
+    async function listFactors() { return authRequest('factors', {method:'GET'}); }
+    async function beginEnrollment({friendlyName='Keyhan Owner',returnSection='app'}={}) {
+      const pending = await listFactors();
+      const unverified = (pending.totp || []).find((factor)=>factor.status === 'unverified');
+      if (unverified) {
+        await authRequest(`factors/${encodeURIComponent(unverified.id)}`, {method:'DELETE'});
+      }
+      const factor = await authRequest('factors', {body:{factor_type:'totp',friendly_name:friendlyName} });
+      state.factorId = factor.id;
+      state.factorMode = 'enroll';
+      state.factorReturnSection = returnSection;
+      $('mfaFactorChooser').hidden = true;
+      $('mfaTitle').textContent = 'راه‌اندازی تأیید دومرحله‌ای';
+      $('mfaDescription').textContent = 'این کد QR را با برنامه احراز هویت اسکن کن. اگر اسکن ممکن نیست، کلید زیر را دستی وارد کن.';
+      $('enrollmentQr').hidden = false;
+      $('qrImage').src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(factor.totp.qr_code)}`;
+      $('enrollmentSecret').textContent = factor.totp.secret;
+      $('enrollmentSecret').hidden = false;
+      $('mfaButton').textContent = returnSection === 'security' ? 'فعال‌سازی عامل' : 'فعال‌سازی و ورود';
+      $('mfaCode').value = '';
+      clearMessage('mfaMessage');
+      showOnly('mfaView');
+      $('mfaCode').focus();
+    }
+
+    async function beginChallenge(factor, availableFactors=[]) {
+      state.factorId = factor.id;
+      state.factorMode = 'challenge';
+      state.factorReturnSection = 'app';
+      state.availableFactors = availableFactors;
+      const chooser = $('mfaFactorChooser');
+      const choice = $('mfaFactorChoice');
+      choice.innerHTML = availableFactors.map((item)=>`<option value="${escapeHtml(item.id)}" ${item.id===factor.id?'selected':''}>${escapeHtml(item.friendly_name || 'عامل تأیید')}</option>`).join('');
+      chooser.hidden = availableFactors.length < 2;
+      const challenge = await authRequest(`factors/${encodeURIComponent(factor.id)}/challenge`, {body:{}});
+      state.challengeId = challenge.id;
+      $('mfaTitle').textContent = 'کد تأیید را وارد کن';
+      $('mfaDescription').textContent = 'کد شش‌رقمی برنامه احراز هویت را وارد کن تا نشست امن فعال شود.';
+      $('enrollmentQr').hidden = true;
+      $('enrollmentSecret').hidden = true;
+      $('mfaButton').textContent = 'تأیید و ادامه';
+      $('mfaCode').value = '';
+      clearMessage('mfaMessage');
+      showOnly('mfaView');
+      $('mfaCode').focus();
+    }
+
+    async function verifyFactor() {
+      const code = $('mfaCode').value.trim();
+      if (!/^\d{6}$/.test(code)) throw new Error('کد باید دقیقاً شش رقم باشد.');
+      let challengeId = state.challengeId;
+      if (!challengeId) {
+        const challenge = await authRequest(`factors/${encodeURIComponent(state.factorId)}/challenge`, {body:{}});
+        challengeId = challenge.id;
+      }
+      const verified = await authRequest(`factors/${encodeURIComponent(state.factorId)}/verify`, {body:{challenge_id:challengeId,code}});
+      if (verified.access_token) saveSession({...state.session,...verified});
+      state.challengeId = null;
+      const claims = decodeJwt(state.session.access_token);
+      if (claims.aal !== 'aal2') throw new Error('تأیید انجام شد، اما نشست به سطح امنیتی لازم نرسید. دوباره وارد شو.');
+      $('enrollmentQr').hidden = true;
+      $('enrollmentSecret').hidden = true;
+      await loadUser();
+      if (state.factorMode === 'enroll' && state.factorReturnSection === 'security') {
+        state.factorReturnSection = 'app';
+        showOnly('appView');
+        await showSection('security');
+      } else {
+        state.factorReturnSection = 'app';
+        enterApp();
+      }
+    }
+
+    async function continueAfterPassword() {
+      const user = await loadUser();
+      const claims = decodeJwt(state.session.access_token);
+      if (claims.aal === 'aal2') { enterApp(); return; }
+      const factors = await listFactors();
+      const verified = (factors.totp || []).filter((factor)=>factor.status === 'verified');
+      if (verified.length) await beginChallenge(verified[0], verified);
+      else await beginEnrollment();
+      $('mfaMessage').hidden = true;
+      $('userEmail').textContent = user.email || '';
+    }
+
+    function enterApp() {
+      $('userEmail').textContent = state.user?.email || '';
+      showOnly('appView');
+      showSection('home');
+    }
+
+    async function logout(showLogin=true) {
+      clearTimeout(state.timer);
+      try { if (state.session?.access_token) await authRequest('logout', {body:{}}); } catch { /* Clear local state even if remote sign-out fails. */ }
+      state.session = null; state.user = null; state.factorId = null; state.challengeId = null; state.availableFactors = []; state.factorReturnSection = 'app';
+      $('password').value = '';
+      if (showLogin) showOnly('loginView');
+      else { showOnly('loginView'); showMessage('loginMessage','نشست امن پایان یافت. دوباره وارد شو.','error'); }
+    }
+
+    function formatDate(value, dateTime=false) {
+      if (!value) return '—';
+      const date = new Date(value);
+      if (Number.isNaN(date.valueOf())) return escapeHtml(value);
+      return new Intl.DateTimeFormat('fa-IR', dateTime ? {dateStyle:'medium',timeStyle:'short'} : {dateStyle:'medium'}).format(date);
+    }
+    function formatNumber(value) { return new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(Number(value||0)); }
+    function translate(value) { return labels.statuses[value] || labels.domains[value] || value || '—'; }
+    function statusBadge(value) {
+      const good = ['published','won','completed','done','approved','paid','ARCHIVE'].includes(value);
+      const warn = ['draft','planned','todo','submitted','new','on_hold','in_progress'].includes(value);
+      return `<span class="badge ${good?'good':warn?'warn':''}">${escapeHtml(translate(value))}</span>`;
+    }
+    function fieldHtml(field) {
+      const [name,label,type,required,options,span] = field;
+      const id = `field-${name}`;
+      const requiredAttr = required ? 'required' : '';
+      let control = '';
+      if (type === 'textarea') control = `<textarea id="${id}" name="${name}" ${requiredAttr}></textarea>`;
+      else if (type === 'relation') control = `<select id="${id}" name="${name}" data-relation-resource="${escapeHtml(options)}"><option value="">بارگذاری ارتباط‌ها...</option></select>`;
+      else if (type === 'select') control = `<select id="${id}" name="${name}" ${requiredAttr}>${options.map((value)=>`<option value="${escapeHtml(value)}">${escapeHtml(translate(value))}</option>`).join('')}</select>`;
+      else control = `<input id="${id}" name="${name}" type="${type}" ${type==='number'?'min="0" step="0.01"':''} ${type==='email'?'autocomplete="off"':''} ${requiredAttr} />`;
+      return `<div class="field ${span==='span' || type==='textarea'?'span':''}"><label for="${id}">${escapeHtml(label)}${required?' *':''}</label>${control}</div>`;
+    }
+
+    function renderTable(key, rows) {
+      const module = modules[key];
+      const audit = key === 'audit';
+      const head = module.cols.map(([,label])=>`<th>${escapeHtml(label)}</th>`).join('');
+      const body = rows.length ? rows.map((row)=>{
+        const cells = module.cols.map(([name])=>{
+          let value = row[name];
+          if (['created_at','updated_at','next_follow_up','target_date','start_date','due_date','expense_date'].includes(name)) value = formatDate(value);
+          else if (['occurred_at','archived_at'].includes(name)) value = formatDate(value,true);
+          else if (name === 'amount' || name === 'budget') value = formatNumber(value);
+          else if (name === 'locale') value = ({fa:'فارسی',en:'English',ar:'العربية',ru:'Русский',de:'Deutsch',zh:'中文',fr:'Français',es:'Español'})[value] || value;
+          else if (name === 'status' || name === 'priority' || name === 'activity_type' || name === 'action' || name === 'domain') value = translate(value);
+          return `<td>${name==='status'||name==='priority'||name==='action'?statusBadge(row[name]):escapeHtml(value)}</td>`;
+        }).join('');
+        const actions = audit ? '<td><span class="small muted">فقط خواندنی</span></td>' : row.archived_at ? `<td><div class="row-actions"><button class="icon-btn" type="button" data-restore="${escapeHtml(row.id)}">بازیابی</button></div></td>` : `<td><div class="row-actions"><button class="icon-btn" type="button" data-edit="${escapeHtml(row.id)}">ویرایش</button><button class="icon-btn" type="button" data-archive="${escapeHtml(row.id)}">بایگانی</button></div></td>`;
+        return `<tr>${cells}${actions}</tr>`;
+      }).join('') : `<tr><td class="empty" colspan="${module.cols.length+1}">رکوردی برای نمایش وجود ندارد.</td></tr>`;
+      return `<div class="table-wrap"><table><thead><tr>${head}<th>عملیات</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+
+    async function loadRows(key) {
+      const query = {limit:state.pageSize,offset:state.page*state.pageSize,sort: key==='audit'?'occurred_at':'created_at',direction:'desc',q:state.search,archived:state.includeArchived?'1':'0'};
+      const result = await adminRequest(key,{params:query});
+      state.rows = result.data || []; state.count = result.count || 0;
+      return result;
+    }
+
+    function formMarkup(key) {
+      const module = modules[key];
+      return `<section class="panel form-panel"><div class="panel-head"><div><h3 id="formTitle">ثبت اطلاعات جدید</h3><p>فیلدهای ستاره‌دار الزامی هستند.</p></div><span class="badge">${escapeHtml(module.title)}</span></div><form id="recordForm"><div class="form-grid">${module.fields.map(fieldHtml).join('')}</div><div class="form-actions"><button id="saveButton" class="btn" type="submit">ثبت اطلاعات</button><button id="cancelEdit" class="btn ghost" type="button" hidden>لغو ویرایش</button></div></form></section>`;
+    }
+
+    async function renderModule(key) {
+      const module = modules[key];
+      const search = `<div class="searchbox"><span class="muted" aria-hidden="true">⌕</span><input id="searchInput" aria-label="جست‌وجو در ${escapeHtml(module.title)}" placeholder="جست‌وجو..." value="${escapeHtml(state.search)}" /></div>`;
+      const archived = key === 'audit' ? '' : `<label class="checkline"><input id="archivedToggle" type="checkbox" ${state.includeArchived?'checked':''} /> نمایش همه رکوردها، شامل بایگانی‌شده‌ها</label>`;
+      $('content').innerHTML = `<div class="page-head"><div><h2>${escapeHtml(module.title)}</h2><p>${escapeHtml(module.subtitle)}</p></div><span class="badge">${formatNumber(state.count)} رکورد</span></div>${key==='audit'?'':formMarkup(key)}<section class="panel"><div class="toolbar"><div class="toolbar-left">${search}${archived}</div><div class="toolbar-right"><button id="refreshButton" type="button" class="btn secondary">به‌روزرسانی</button></div></div>${renderTable(key,state.rows)}<div class="pagination"><span>نمایش ${formatNumber(state.rows.length)} از ${formatNumber(state.count)} رکورد</span><div class="pagination-actions"><button id="previousPage" class="btn ghost" type="button" ${state.page===0?'disabled':''}>قبلی</button><button id="nextPage" class="btn ghost" type="button" ${(state.page+1)*state.pageSize>=state.count?'disabled':''}>بعدی</button></div></div></section>`;
+      $('refreshButton').addEventListener('click',()=>refreshCurrent());
+      $('searchInput').addEventListener('keydown',(event)=>{if(event.key==='Enter'){state.search=event.currentTarget.value.trim();state.page=0;refreshCurrent();}});
+      $('searchInput').addEventListener('change',(event)=>{state.search=event.currentTarget.value.trim();state.page=0;refreshCurrent();});
+      if ($('archivedToggle')) $('archivedToggle').addEventListener('change',(event)=>{state.includeArchived=event.currentTarget.checked;state.page=0;refreshCurrent();});
+      $('previousPage').addEventListener('click',()=>{state.page=Math.max(0,state.page-1);refreshCurrent();});
+      $('nextPage').addEventListener('click',()=>{if((state.page+1)*state.pageSize<state.count){state.page++;refreshCurrent();}});
+      if (key !== 'audit') { await populateRelationFields(key); bindForm(key); }
+      bindRowActions(key);
+    }
+
+    async function populateRelationFields(key) {
+      const controls = [...$('recordForm').querySelectorAll('[data-relation-resource]')];
+      for (const control of controls) {
+        const resource = control.dataset.relationResource;
+        const sort = resource === 'projects' ? 'name' : 'full_name';
+        try {
+          const result = await adminRequest(resource,{params:{limit:100,offset:0,sort,direction:'asc',compact:1}});
+          const rows = result.data || [];
+          control.innerHTML = `<option value="">بدون ارتباط</option>${rows.map((row)=>{ const label = resource === 'projects' ? `${row.name}${row.code ? ` (${row.code})` : ''}` : `${row.full_name}${row.organization ? ` — ${row.organization}` : ''}`; return `<option value="${escapeHtml(row.id)}">${escapeHtml(label)}</option>`; }).join('')}`;
+          if (result.count > rows.length) {
+            const notice = document.createElement('small'); notice.className='muted'; notice.textContent='فقط ۱۰۰ مورد اول در این فهرست نمایش داده می‌شود.'; control.insertAdjacentElement('afterend',notice);
+          }
+        } catch (error) {
+          control.innerHTML = '<option value="">بارگذاری ارتباط‌ها ممکن نشد</option>';
+          control.disabled = true;
+          toast('فهرست ارتباط‌ها بارگذاری نشد. ثبت رکوردهای مرتبط را پس از به‌روزرسانی دوباره امتحان کن.','error');
+        }
+      }
+    }
+
+    function bindForm(key) {
+      const form = $('recordForm');
+      form.addEventListener('submit',async(event)=>{
+        event.preventDefault();
+        const button = $('saveButton'); button.disabled = true;
+        try {
+          const data = Object.fromEntries(new FormData(form).entries());
+          for (const field of Object.keys(data)) if (data[field] === '') delete data[field];
+          for (const field of ['amount','budget']) if (data[field] !== undefined) data[field] = Number(data[field]);
+          if (data.occurred_at) data.occurred_at = new Date(data.occurred_at).toISOString();
+          await adminRequest(key,{method:state.editId?'PATCH':'POST',action:state.editId?'update':'create',id:state.editId||undefined,record:data});
+          state.editId = null;
+          toast('اطلاعات ذخیره شد.','success');
+          await refreshCurrent();
+        } catch (error) { toast(error.message,'error'); }
+        finally { button.disabled = false; }
+      });
+      $('cancelEdit').addEventListener('click',()=>{state.editId=null;state.section=key;refreshCurrent();});
+    }
+
+    function bindRowActions(key) {
+      $('content').querySelectorAll('[data-edit]').forEach((button)=>button.addEventListener('click',()=>{
+        const row = state.rows.find((item)=>item.id===button.dataset.edit);
+        if (!row) return;
+        state.editId = row.id;
+        const form = $('recordForm');
+        modules[key].fields.forEach(([name])=>{
+          if (!form.elements[name]) return;
+          if (name === 'occurred_at' && row[name]) {
+            const date = new Date(row[name]);
+            form.elements[name].value = new Date(date.getTime() - date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+          } else form.elements[name].value = row[name] ?? '';
+        });
+        $('formTitle').textContent = 'ویرایش اطلاعات';
+        $('saveButton').textContent = 'ذخیره تغییرات';
+        $('cancelEdit').hidden = false;
+        form.scrollIntoView({behavior:'smooth',block:'start'});
+      }));
+      $('content').querySelectorAll('[data-restore]').forEach((button)=>button.addEventListener('click',async()=>{
+        if (!confirm('این رکورد به فهرست فعال بازگردد؟')) return;
+        button.disabled = true;
+        try { await adminRequest(key,{method:'PATCH',action:'restore',id:button.dataset.restore}); toast('رکورد بازیابی شد.','success'); await refreshCurrent(); }
+        catch(error){toast(error.message,'error');button.disabled=false;}
+      }));
+      $('content').querySelectorAll('[data-archive]').forEach((button)=>button.addEventListener('click',async()=>{
+        if (!confirm('این رکورد بایگانی شود؟ امکان بازیابی آن از فهرست بایگانی‌شده‌ها وجود دارد.')) return;
+        button.disabled = true;
+        try { await adminRequest(key,{method:'PATCH',action:'archive',id:button.dataset.archive}); toast('رکورد بایگانی شد.','success'); await refreshCurrent(); }
+        catch(error){toast(error.message,'error');button.disabled=false;}
+      }));
+    }
+
+    async function renderHome() {
+      const names = [['cms','صفحه‌های محتوا'],['leads','سرنخ‌های CRM'],['contacts','مخاطبان'],['activities','فعالیت‌ها'],['projects','پروژه‌ها'],['tasks','وظایف'],['expenses','هزینه‌ها']];
+      const counts = await Promise.all(names.map(async ([key])=>{
+        const result = await adminRequest(key,{params:{limit:1,offset:0,sort:'created_at',direction:'desc'}});
+        return result.count || 0;
+      }));
+      $('content').innerHTML = `<div class="dashboard-intro card"><h2>سلام، ${escapeHtml(state.user?.email || 'مدیر سامانه')}</h2><p>از این بخش، محتوای وب‌سایت، ارتباط با مشتریان و عملیات جاری را مدیریت کن. هر تغییر در داده‌ها در گزارش رخدادها ثبت می‌شود.</p></div><div class="stats">${names.slice(0,4).map(([key,label],index)=>`<div class="stat card"><div class="stat-label">${label}</div><div class="stat-value">${formatNumber(counts[index])}</div><div class="stat-foot">رکورد فعال</div></div>`).join('')}</div><section class="panel card"><div class="panel-head"><div><h3>وضعیت فضای کاری</h3><p>آمار پایه بر اساس رکوردهای موجود</p></div><span class="badge good">نشست امن</span></div><div class="quick-grid">${names.slice(4).map(([key,label],index)=>`<div class="quick-item"><strong>${label}</strong><span>${formatNumber(counts[index+4])} رکورد</span></div>`).join('')}</div></section><div class="callout"><strong>دامنه مالی:</strong> این نسخه برای بودجه و هزینه‌های مدیریتی است. حسابداری قانونی، مالیات، حقوق و دستمزد، پرداخت بانکی و عملیات بانکی در این پنل فعال نیست.</div>`;
+    }
+
+    async function showSection(key) {
+      state.section=key; state.page=0; state.search=''; state.includeArchived=false; state.editId=null;
+      $('navigation').querySelectorAll('[data-section]').forEach((button)=>button.classList.toggle('active',button.dataset.section===key));
+      clearMessage('appMessage');
+      if (key==='home') { await renderHome(); return; }
+      if (key==='security') { await renderSecurity(); return; }
+      await refreshCurrent();
+    }
+
+    async function refreshCurrent() {
+      clearMessage('appMessage');
+      const key=state.section;
+      try {
+        if (key==='security') { await renderSecurity(); return; }
+        await loadRows(key);
+        if (key==='home') await renderHome(); else await renderModule(key);
+      } catch (error) {
+        showMessage('appMessage',error.message,'error');
+      }
+    }
+
+    async function renderSecurity() {
+      const factors = await listFactors();
+      const totp = factors.totp || [];
+      const verifiedFactors = totp.filter((factor)=>factor.status === 'verified');
+      const pendingFactors = totp.filter((factor)=>factor.status !== 'verified');
+      const allFactors = [...verifiedFactors, ...pendingFactors];
+      const factorRows = allFactors.length ? allFactors.map((factor)=>`<div class="quick-item"><div><strong>${escapeHtml(factor.friendly_name || 'عامل احراز هویت')}</strong><div class="small muted">${factor.status === 'verified' ? 'تأییدشده' : 'در انتظار تأیید'}</div></div><div class="row-actions"><span class="badge ${factor.status === 'verified' ? 'good' : 'warn'}">${factor.status === 'verified' ? 'فعال' : 'در انتظار'}</span>${factor.status !== 'verified' || verifiedFactors.length > 1 ? `<button class="icon-btn" type="button" data-remove-factor="${escapeHtml(factor.id)}">حذف عامل</button>` : '<span class="small muted">آخرین عامل فعال</span>'}</div></div>`).join('') : '<div class="empty">هنوز عامل TOTP ثبت نشده است.</div>';
+      $('content').innerHTML = `<div class="page-head"><div><h2>امنیت حساب مدیر</h2><p>مدیریت عوامل تأیید دومرحله‌ای و نشست‌های مدیر.</p></div><span class="badge ${verifiedFactors.length >= 2 ? 'good' : 'warn'}">${verifiedFactors.length} عامل تأییدشده</span></div><section class="panel card"><div class="panel-head"><div><h3>تأیید دومرحله‌ای TOTP</h3><p>برای عملیات مدیریتی، سطح AAL2 لازم است.</p></div><span class="badge ${verifiedFactors.length ? 'good' : 'bad'}">${verifiedFactors.length ? 'فعال' : 'نیازمند راه‌اندازی'}</span></div><div class="callout"><strong>عامل پشتیبان:</strong> حداقل دو عامل مستقل ثبت کن. Supabase برای MFA کاربران پروژه کد بازیابی تولید نمی‌کند. عامل دوم را روی دستگاه یا برنامه‌ای جداگانه ثبت و ایمن نگهداری کن. هرگز کدهای TOTP یا کلیدهای مخفی را برای دیگران نفرست.</div><div class="quick-grid" style="margin-top:14px">${factorRows}</div><div class="form-actions"><button id="addBackupFactor" class="btn" type="button" ${allFactors.length >= 10 ? 'disabled' : ''}>افزودن عامل ${verifiedFactors.length ? 'پشتیبان' : 'اولیه'}</button><span class="small muted">حداکثر ۱۰ عامل در Supabase پشتیبانی می‌شود.</span></div><div id="securityMessage" class="message" role="status" aria-live="polite" hidden></div></section><section class="panel card"><div class="panel-head"><div><h3>اصول امنیت حساب</h3><p>پیشنهادهای عملیاتی برای حفاظت از حساب مالک.</p></div></div><ul class="muted" style="line-height:2.1;margin:0;padding-right:20px"><li>از رمز عبور یکتا و مدیر رمز عبور استفاده کن.</li><li>دو عامل TOTP را روی دستگاه‌های مستقل ثبت کن.</li><li>نشست مدیر را پس از پایان کار ببند.</li><li>رمز عبور و کدهای یک‌بارمصرف را در گفتگو یا ایمیل ارسال نکن.</li><li>در صورت گم‌شدن هر دو عامل، بازیابی حساب به روند امن پشتیبانی نیاز دارد.</li></ul></section>`;
+      $('addBackupFactor').addEventListener('click',async()=>{
+        if (verifiedFactors.length && !confirm('عامل جدید را به‌عنوان عامل پشتیبان ثبت می‌کنی؟ از دستگاه یا برنامه جداگانه استفاده کن.')) return;
+        try { await beginEnrollment({friendlyName:verifiedFactors.length ? `Keyhan Backup ${verifiedFactors.length}` : 'Keyhan Owner',returnSection:'security'}); }
+        catch(error){showMessage('securityMessage',error.message,'error');}
+      });
+      $('content').querySelectorAll('[data-remove-factor]').forEach((button)=>button.addEventListener('click',async()=>{
+        const factor = allFactors.find((item)=>item.id === button.dataset.removeFactor);
+        if (!factor) return;
+        if (factor.status === 'verified' && verifiedFactors.length <= 1) { toast('نمی‌توان آخرین عامل تأییدشده را حذف کرد.','error'); return; }
+        if (!confirm('این عامل از حساب مدیر حذف شود؟')) return;
+        button.disabled = true;
+        try {
+          await authRequest(`factors/${encodeURIComponent(factor.id)}`,{method:'DELETE'});
+          let fresh;
+          try {
+            fresh = await authRequest('token?grant_type=refresh_token',{body:{refresh_token:state.session.refresh_token},token:null});
+          } catch {
+            await logout(false);
+            throw new Error('عامل حذف شد، اما نوسازی نشست ممکن نشد. برای ادامه دوباره وارد شو.');
+          }
+          saveSession(fresh);
+          const claims = decodeJwt(fresh.access_token);
+          if (claims.aal !== 'aal2') {
+            const remaining = (await listFactors()).totp?.filter((item)=>item.status === 'verified') || [];
+            if (!remaining.length) { await logout(true); throw new Error('عامل تأییدشده دیگری باقی نمانده است. دوباره وارد شو و MFA را راه‌اندازی کن.'); }
+            await beginChallenge(remaining[0],remaining);
+            showMessage('mfaMessage','عامل حذف شد. برای ادامه، عامل باقی‌مانده را تأیید کن.','success');
+            return;
+          }
+          toast('عامل احراز هویت حذف شد.','success');
+          await renderSecurity();
+        }
+        catch(error){toast(error.message,'error');button.disabled=false;}
+      }));
+    }
+
+    async function requestPasswordReset() {
+      const email = $('email').value.trim().toLowerCase();
+      if (!email) throw new Error('ابتدا ایمیل مدیر را وارد کن.');
+      await authRequest('recover',{body:{email,redirect_to:`${SITE_ORIGIN}${BASE_PATH}/admin/`},token:null});
+      showMessage('loginMessage','اگر این ایمیل در فهرست مدیران مجاز باشد، پیام بازیابی ارسال می‌شود. پوشه Spam را نیز بررسی کن.','success');
+    }
+
+    async function handleRecoveryLink() {
+      const params = new URLSearchParams(location.hash.replace(/^#/,'').replace(/^\?/,'&'));
+      if (params.get('type') !== 'recovery' || !params.get('access_token')) return false;
+      saveSession({access_token:params.get('access_token'),refresh_token:params.get('refresh_token'),expires_in:Number(params.get('expires_in')||3600)});
+      try {
+        await loadUser();
+        history.replaceState(null,'',location.pathname+location.search);
+        showOnly('recoveryView');
+        return true;
+      } catch (error) {
+        await logout(false);
+        showMessage('loginMessage',error.message,'error');
+        return true;
+      }
+    }
+
+    $('loginForm').addEventListener('submit',async(event)=>{
+      event.preventDefault(); const button=$('loginButton');button.disabled=true;clearMessage('loginMessage');
+      try {
+        const email=$('email').value.trim().toLowerCase();const password=$('password').value;
+        const session=await authRequest('token?grant_type=password',{body:{email,password},token:null});
+        saveSession(session);await continueAfterPassword();
+      } catch(error) { await logout(false); showMessage('loginMessage',error.message,'error'); }
+      finally {button.disabled=false;}
+    });
+    $('forgotButton').addEventListener('click',async()=>{try{await requestPasswordReset();}catch(error){showMessage('loginMessage',error.message,'error');}});
+    $('changeMfaFactor').addEventListener('click',async()=>{const factor=state.availableFactors.find((item)=>item.id===$('mfaFactorChoice').value);if(factor){try{await beginChallenge(factor,state.availableFactors);}catch(error){showMessage('mfaMessage',error.message,'error');}}});
+    $('mfaForm').addEventListener('submit',async(event)=>{event.preventDefault();const button=$('mfaButton');button.disabled=true;clearMessage('mfaMessage');try{await verifyFactor();toast('ورود امن موفق بود.','success');}catch(error){showMessage('mfaMessage',error.message,'error');}finally{button.disabled=false;}});
+    $('cancelMfa').addEventListener('click',async()=>{if(state.factorReturnSection==='security'){state.factorReturnSection='app';state.factorId=null;state.challengeId=null;showOnly('appView');await showSection('security');}else await logout(true);});
+    $('resetForm').addEventListener('submit',async(event)=>{event.preventDefault();const password=$('newPassword').value;const confirmPassword=$('confirmPassword').value;if(password.length<12) {showMessage('recoveryMessage','رمز عبور باید دست‌کم ۱۲ نویسه داشته باشد.','error');return;}if(password!==confirmPassword){showMessage('recoveryMessage','دو رمز عبور یکسان نیستند.','error');return;}try{await authRequest('user',{method:'PUT',body:{password}});await logout(true);showMessage('loginMessage','رمز عبور تغییر کرد. اکنون وارد شو.','success');}catch(error){showMessage('recoveryMessage',error.message,'error');}});
+    $('logoutButton').addEventListener('click',()=>logout(true));
+    $('navigation').addEventListener('click',(event)=>{const button=event.target.closest('[data-section]');if(button)showSection(button.dataset.section);});
+
+    if (!(await handleRecoveryLink())) showOnly('loginView');
+  </script>
+</body>
+</html>
